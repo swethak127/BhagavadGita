@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../theme/app_theme.dart';
 
 import '../../models/verse.dart';
@@ -31,11 +33,13 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
       translation: widget.verse.translation,
       chapter: widget.verse.chapter,
       verse: widget.verse.verse,
+      languageCode: AppStrings.read(context).language,
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Scaffold(
       backgroundColor: _colors.surface,
 
@@ -45,7 +49,7 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          'AI Explanation',
+          strings.aiExplanation,
           style: TextStyle(
             color: _colors.primary,
             fontSize: 18,
@@ -72,11 +76,13 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(_colors.primary),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          _colors.primary,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        'Preparing your explanation...',
+                        strings.preparingExplanation,
                         style: TextStyle(color: _theme.gitaBody, fontSize: 16),
                       ),
                     ],
@@ -94,30 +100,26 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                       decoration: BoxDecoration(
                         color: _colors.surface.withValues(alpha: 0.95),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: _colors.primary.withValues(alpha: 0.65)),
+                        border: Border.all(
+                          color: _colors.primary.withValues(alpha: 0.65),
+                        ),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.info_outline, color: _colors.primary, size: 38),
+                          Icon(
+                            Icons.info_outline,
+                            color: _colors.primary,
+                            size: 38,
+                          ),
                           const SizedBox(height: 14),
                           Text(
-                            'Unable to load explanation',
+                            strings.loadExplanationError,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: _theme.gitaHeading,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            snapshot.error.toString(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: _theme.gitaBody,
-                              fontSize: 14,
-                              height: 1.5,
                             ),
                           ),
                         ],
@@ -138,14 +140,20 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                       decoration: BoxDecoration(
                         color: _colors.surface.withValues(alpha: 0.95),
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: _colors.primary.withValues(alpha: 0.65)),
+                        border: Border.all(
+                          color: _colors.primary.withValues(alpha: 0.65),
+                        ),
                       ),
                       child: Column(
                         children: [
-                          Icon(Icons.auto_awesome, color: _colors.primary, size: 30),
+                          Icon(
+                            Icons.auto_awesome,
+                            color: _colors.primary,
+                            size: 30,
+                          ),
                           const SizedBox(height: 10),
                           Text(
-                            'Wisdom of the Bhagavad Gita',
+                            strings.gitaWisdom,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: _theme.gitaHeading,
@@ -155,8 +163,14 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                           ),
                           const SizedBox(height: 7),
                           Text(
-                            'Chapter ${widget.verse.chapter}  •  Verse ${widget.verse.verse}',
-                            style: TextStyle(color: _theme.gitaBody, fontSize: 14),
+                            strings.verseReference(
+                              widget.verse.chapter,
+                              widget.verse.verse,
+                            ),
+                            style: TextStyle(
+                              color: _theme.gitaBody,
+                              fontSize: 14,
+                            ),
                           ),
                         ],
                       ),
@@ -170,7 +184,9 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                       decoration: BoxDecoration(
                         color: _colors.surface.withValues(alpha: 0.96),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: _colors.primary.withValues(alpha: 0.55)),
+                        border: Border.all(
+                          color: _colors.primary.withValues(alpha: 0.55),
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.15),
@@ -191,7 +207,7 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
                               ),
                               const SizedBox(width: 10),
                               Text(
-                                'Explanation',
+                                strings.explanation,
                                 style: TextStyle(
                                   color: _theme.gitaHeading,
                                   fontSize: 18,
@@ -203,7 +219,9 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
 
                           const SizedBox(height: 14),
 
-                          Divider(color: _colors.primary.withValues(alpha: 0.35)),
+                          Divider(
+                            color: _colors.primary.withValues(alpha: 0.35),
+                          ),
 
                           const SizedBox(height: 12),
 

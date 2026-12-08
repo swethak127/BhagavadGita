@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../models/chapter_introduction.dart';
 import '../../models/verse.dart';
 import '../../repositories/gita_repository.dart';
@@ -15,6 +17,7 @@ class VerseListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final colors = _VerseListPalette.from(context);
 
     return Scaffold(
@@ -23,7 +26,7 @@ class VerseListScreen extends StatelessWidget {
         foregroundColor: colors.accent,
         elevation: 0,
         title: Text(
-          'Chapter $chapterNumber',
+          strings.chapter(chapterNumber),
           style: TextStyle(fontWeight: FontWeight.bold, color: colors.accent),
         ),
         centerTitle: true,
@@ -52,7 +55,8 @@ class VerseListScreen extends StatelessWidget {
               }
 
               if (snapshot.hasError) {
-                return _buildErrorState(context, snapshot.error, colors);
+                debugPrint('Verse list: ${snapshot.error}');
+                return _buildErrorState(context, colors);
               }
 
               final verses = snapshot.data?[0] as List<Verse>;
@@ -61,7 +65,7 @@ class VerseListScreen extends StatelessWidget {
               if (verses.isEmpty) {
                 return Center(
                   child: Text(
-                    'No verses found.',
+                    strings.noVerses,
                     style: TextStyle(fontSize: 18, color: colors.text),
                   ),
                 );
@@ -116,6 +120,7 @@ class VerseListScreen extends StatelessWidget {
     int expectedVerses,
     _VerseListPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Card(
       color: colors.card,
       elevation: 5,
@@ -149,7 +154,7 @@ class VerseListScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Chapter $chapterNumber',
+                    strings.chapter(chapterNumber),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colors.heading,
@@ -157,7 +162,7 @@ class VerseListScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    '$availableVerses of $expectedVerses verses',
+                    strings.availableVerses(availableVerses, expectedVerses),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: colors.secondaryText,
                     ),
@@ -176,6 +181,7 @@ class VerseListScreen extends StatelessWidget {
     ChapterIntroduction introduction,
     _VerseListPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Card(
       color: colors.card,
       elevation: 4,
@@ -196,7 +202,7 @@ class VerseListScreen extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '${introduction.speaker}\'s Question',
+                    strings.speakerQuestion(introduction.speaker),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colors.heading,
@@ -253,6 +259,7 @@ class VerseListScreen extends StatelessWidget {
     int expected,
     _VerseListPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -267,7 +274,7 @@ class VerseListScreen extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              '$available of $expected verses available',
+              strings.availableVerses(available, expected),
               style: TextStyle(
                 color: colors.sanskrit,
                 fontWeight: FontWeight.bold,
@@ -285,6 +292,7 @@ class VerseListScreen extends StatelessWidget {
     List<Verse> verses,
     _VerseListPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Card(
       margin: const EdgeInsets.only(bottom: 13),
       color: colors.card,
@@ -342,7 +350,7 @@ class VerseListScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Verse ${verse.verse}',
+                      strings.verse(verse.verse),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: colors.heading,
@@ -410,11 +418,8 @@ class VerseListScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildErrorState(
-    BuildContext context,
-    Object? error,
-    _VerseListPalette colors,
-  ) {
+  Widget _buildErrorState(BuildContext context, _VerseListPalette colors) {
+    final strings = AppStrings.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -432,19 +437,13 @@ class VerseListScreen extends StatelessWidget {
                 Icon(Icons.error_outline, size: 48, color: colors.accent),
                 const SizedBox(height: 16),
                 Text(
-                  'Could not load Chapter $chapterNumber.',
+                  strings.loadChapterError(chapterNumber),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: colors.heading,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '$error',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: colors.secondaryText),
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -455,7 +454,7 @@ class VerseListScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('Go Back'),
+                  child: Text(strings.goBack),
                 ),
               ],
             ),

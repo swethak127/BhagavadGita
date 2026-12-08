@@ -72,7 +72,8 @@ class _HomeScreenState extends State<HomeScreen> {
               }
 
               if (snapshot.hasError) {
-                return _buildErrorState(context, snapshot.error);
+                debugPrint('Daily verse: ${snapshot.error}');
+                return _buildErrorState(context);
               }
 
               if (!snapshot.hasData) {
@@ -450,7 +451,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildErrorState(BuildContext context, Object? error) {
+  Widget _buildErrorState(BuildContext context) {
+    final strings = AppStrings.of(context);
     final colors = _HomePalette.from(context);
 
     return Center(
@@ -470,19 +472,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 Icon(Icons.error_outline, size: 48, color: colors.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'Could not load the daily verse.',
+                  strings.couldNotLoadVerse,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: colors.bodyText,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '$error',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: colors.secondaryText),
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -495,7 +491,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       dailyVerse = dailyVerseService.getDailyVerse();
                     });
                   },
-                  child: const Text('Retry'),
+                  child: Text(strings.retry),
                 ),
               ],
             ),

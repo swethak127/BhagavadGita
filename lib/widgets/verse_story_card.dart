@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
+
 import '../theme/app_theme.dart';
 
 class VerseStoryCard extends StatelessWidget {
@@ -16,6 +18,7 @@ class VerseStoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final cardColor = isDark
@@ -50,7 +53,7 @@ class VerseStoryCard extends StatelessWidget {
           collapsedIconColor: accentColor,
           leading: Icon(Icons.auto_stories, color: accentColor, size: 27),
           title: Text(
-            title.isEmpty ? 'A Short Story' : title,
+            title.isEmpty ? strings.shortStory : title,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -58,7 +61,7 @@ class VerseStoryCard extends StatelessWidget {
             ),
           ),
           subtitle: Text(
-            'Tap to read',
+            strings.tapToRead,
             style: TextStyle(
               color: contentColor.withValues(alpha: 0.72),
               fontSize: 13,
@@ -99,7 +102,7 @@ class VerseStoryCard extends StatelessWidget {
                         Icon(Icons.spa_outlined, color: headingColor, size: 20),
                         const SizedBox(width: 8),
                         Text(
-                          'Lesson',
+                          strings.lesson,
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.bold,

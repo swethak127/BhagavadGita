@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../models/verse.dart';
 import '../../repositories/gita_repository.dart';
 import '../verses/verse_detail_screen.dart';
@@ -147,8 +149,9 @@ class _SearchScreenState extends State<SearchScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Verse ${selectedVerse.chapter}.'
-              '${selectedVerse.verse} could not be found.',
+              AppStrings.read(
+                context,
+              ).verseMissing(selectedVerse.chapter, selectedVerse.verse),
             ),
           ),
         );
@@ -173,20 +176,21 @@ class _SearchScreenState extends State<SearchScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the selected verse.')),
+        SnackBar(content: Text(AppStrings.read(context).openVerseError)),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Search Gita',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          strings.searchGita,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -209,7 +213,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        '${filteredVerses.length} verses found',
+                        strings.resultsCount(filteredVerses.length),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -237,6 +241,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildSearchBox(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: TextField(
@@ -247,11 +252,11 @@ class _SearchScreenState extends State<SearchScreen> {
         },
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
-          hintText: 'Search karma, yoga, Krishna...',
+          hintText: strings.searchPlaceholder,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: controller.text.isNotEmpty
               ? IconButton(
-                  tooltip: 'Clear search',
+                  tooltip: strings.clearSearch,
                   icon: const Icon(Icons.clear),
                   onPressed: () {
                     controller.clear();
@@ -271,6 +276,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildSearchHint(BuildContext context) {
+    final strings = AppStrings.of(context);
     final theme = Theme.of(context);
 
     return Padding(
@@ -292,8 +298,7 @@ class _SearchScreenState extends State<SearchScreen> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Try a topic such as karma, yoga or dharma, '
-                'or search by chapter and verse, such as 2:47.',
+                strings.searchHint,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -306,6 +311,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildResultCard(BuildContext context, Verse verse) {
+    final strings = AppStrings.of(context);
     final theme = Theme.of(context);
 
     return Card(
@@ -343,8 +349,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Chapter ${verse.chapter} • '
-                      'Verse ${verse.verse}',
+                      strings.verseReference(verse.chapter, verse.verse),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -397,6 +402,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildEmptyState(BuildContext context) {
+    final strings = AppStrings.of(context);
     final theme = Theme.of(context);
 
     return Center(
@@ -412,14 +418,14 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'No verses found',
+              strings.noVerses,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              'Try a different word, topic or verse number.',
+              strings.searchAgain,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

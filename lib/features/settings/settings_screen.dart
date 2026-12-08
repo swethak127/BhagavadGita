@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -73,7 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final selectedTime = await showTimePicker(
       context: context,
       initialTime: initialTime,
-      helpText: 'Select daily verse reminder time',
+      helpText: AppStrings.read(context).chooseVerseDeliveryTime,
     );
 
     if (selectedTime == null || !mounted) return;
@@ -106,7 +107,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Daily reminder updated to ${selectedTime.format(context)}',
+            AppStrings.read(
+              context,
+            ).reminderUpdated(selectedTime.format(context)),
           ),
         ),
       );
@@ -116,7 +119,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not update daily reminder time.')),
+        SnackBar(content: Text(AppStrings.read(context).reminderUpdateError)),
       );
     }
   }
@@ -156,7 +159,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppStrings.of(context).notificationsCouldNotBeConfigured,
+            AppStrings.read(context).notificationsCouldNotBeConfigured,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> changeLanguage(String? language) async {
+    if (language == null) return;
+
+    final provider = context.read<LanguageProvider>();
+    if (provider.language == language) return;
+    await provider.setLanguage(language);
+
+    if (!mounted || !notifications) return;
+    final platform = Theme.of(context).platform;
+    if (kIsWeb ||
+        (platform != TargetPlatform.android &&
+            platform != TargetPlatform.iOS)) {
+      return;
+    }
+
+    final parts = notificationTime.split(':');
+    final hour = parts.isNotEmpty ? int.tryParse(parts[0]) : null;
+    final minute = parts.length == 2 ? int.tryParse(parts[1]) : null;
+    if (hour == null || minute == null) return;
+
+    try {
+      await NotificationService.scheduleDailyNotification(
+        hour: hour,
+        minute: minute,
+      );
+    } catch (error) {
+      debugPrint('Could not refresh reminder language: $error');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppStrings.read(context).notificationsCouldNotBeConfigured,
           ),
         ),
       );
@@ -181,20 +222,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('App store could not be opened.')),
+        SnackBar(content: Text(AppStrings.read(context).appStoreError)),
       );
     }
   }
 
   Future<void> shareApp() async {
     await SharePlus.instance.share(
-      ShareParams(
-        text:
-            'Bhagavad Gita App\n\n'
-            'Explore the Bhagavad Gita, read verses, '
-            'search teachings, and save your favourite verses.\n\n'
-            'Bhagavad Gita',
-      ),
+      ShareParams(text: AppStrings.read(context).shareAppMessage),
     );
   }
 
@@ -254,6 +289,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildPageHeader() {
+    final strings = AppStrings.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -270,7 +306,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Personalise Your Experience',
+                  strings.personalise,
                   style: TextStyle(
                     color: _theme.gitaHeading,
                     fontSize: 17,
@@ -279,8 +315,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  'Make your Gita reading experience your own.',
-                  style: TextStyle(color: _theme.gitaBody, fontSize: 13, height: 1.4),
+                  strings.personaliseDescription,
+                  style: TextStyle(
+                    color: _theme.gitaBody,
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
                 ),
               ],
             ),
@@ -326,7 +366,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Consumer<ThemeProvider>(
             builder: (context, theme, child) {
               return SwitchListTile(
-                secondary: Icon(Icons.dark_mode_outlined, color: _colors.primary),
+                secondary: Icon(
+                  Icons.dark_mode_outlined,
+                  color: _colors.primary,
+                ),
                 title: Text(
                   strings.darkMode,
                   style: TextStyle(
@@ -481,10 +524,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         child: Text('संस्कृत'),
                       ),
                     ],
-                    onChanged: (value) {
-                      if (value == null) return;
-                      context.read<LanguageProvider>().setLanguage(value);
-                    },
+                    onChanged: changeLanguage,
                   ),
                 );
               },
@@ -494,7 +534,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildDivider(),
 
           SwitchListTile(
-            secondary: Icon(Icons.notifications_outlined, color: _colors.primary),
+            secondary: Icon(
+              Icons.notifications_outlined,
+              color: _colors.primary,
+            ),
             title: Text(
               strings.dailyVerseNotification,
               style: TextStyle(
@@ -524,11 +567,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.access_time_outlined, color: _colors.primary),
             title: Text(
-              'Daily reminder time',
-              style: TextStyle(color: _theme.gitaHeading, fontWeight: FontWeight.w600),
+              strings.deliveryTime,
+              style: TextStyle(
+                color: _theme.gitaHeading,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             subtitle: Text(
-              'Receive your daily verse at ${selectedTime.format(context)}',
+              strings.reminderAt(selectedTime.format(context)),
               style: TextStyle(
                 color: _theme.gitaBody.withValues(alpha: 0.70),
                 fontSize: 12,
@@ -544,26 +590,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildAppCard(BuildContext context) {
+    final strings = AppStrings.of(context);
     return _buildSettingsCard(
       child: Column(
         children: [
           _buildNavigationTile(
             icon: Icons.share_outlined,
-            title: 'Share App',
-            subtitle: 'Share Bhagavad Gita with others',
+            title: strings.shareApp,
+            subtitle: strings.shareAppHint,
             onTap: shareApp,
           ),
           _buildDivider(),
           _buildNavigationTile(
             icon: Icons.star_outline,
-            title: 'Rate App',
-            subtitle: 'Rate your experience',
+            title: strings.rateApp,
+            subtitle: strings.rateAppHint,
             onTap: rateApp,
           ),
           _buildDivider(),
           _buildNavigationTile(
             icon: Icons.privacy_tip_outlined,
-            title: 'Privacy Policy',
+            title: strings.privacyPolicy,
             onTap: () {
               Navigator.push(
                 context,
@@ -574,8 +621,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildDivider(),
           _buildNavigationTile(
             icon: Icons.info_outline,
-            title: 'About',
-            subtitle: 'Bhagavad Gita v1.0',
+            title: strings.about,
+            subtitle: strings.version('1.0.0'),
             onTap: () {
               Navigator.push(
                 context,
@@ -598,7 +645,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       leading: Icon(icon, color: _colors.primary),
       title: Text(
         title,
-        style: TextStyle(color: _theme.gitaHeading, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          color: _theme.gitaHeading,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       subtitle: subtitle == null
           ? null

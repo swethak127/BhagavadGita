@@ -12,8 +12,16 @@ class OpenAIService {
     required String translation,
     required int chapter,
     required int verse,
+    String languageCode = 'en',
   }) async {
     const url = "https://api.openai.com/v1/chat/completions";
+
+    final language = switch (languageCode) {
+      'te' => 'Telugu',
+      'hi' => 'Hindi',
+      'sa' => 'Sanskrit',
+      _ => 'English',
+    };
 
     final prompt =
         """
@@ -27,7 +35,7 @@ $sanskrit
 Translation:
 $translation
 
-Return your answer using these headings:
+Use these section headings, translated into $language:
 
 Simple Meaning
 
@@ -37,7 +45,7 @@ Modern Example
 
 Reflection
 
-Keep the language simple and inspiring.
+Write the explanation in $language using simple, inspiring language.
 """;
     try {
       debugPrint("Calling OpenAI...");

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../models/verse.dart';
 import '../../widgets/verse_section_card.dart';
 import '../../widgets/verse_header.dart';
@@ -14,6 +16,7 @@ class VersePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -24,22 +27,25 @@ class VersePage extends StatelessWidget {
           const SizedBox(height: 24),
 
           VerseSectionCard(
-            title: "🕉 Sanskrit",
+            title: '🕉 ${strings.sanskrit}',
             content: verse.sanskrit,
             centerText: true,
           ),
 
           VerseSectionCard(
-            title: "🔤 Transliteration",
+            title: '🔤 ${strings.transliteration}',
             content: verse.transliteration,
           ),
 
-          VerseSectionCard(title: "📘 Translation", content: verse.translation),
+          VerseSectionCard(
+            title: '📘 ${strings.translation}',
+            content: verse.translation,
+          ),
 
           VerseSectionCard(
-            title: "💡 Commentary",
+            title: '💡 ${strings.commentary}',
             content: verse.commentary.isEmpty
-                ? "Commentary will be added soon."
+                ? strings.commentaryPending
                 : verse.commentary,
           ),
 
@@ -47,45 +53,45 @@ class VersePage extends StatelessWidget {
             WordMeaningCard(wordMeaning: verse.wordMeaning!),
 
           VerseExpandableCard(
-            title: "📝 Simple Meaning",
+            title: '📝 ${strings.simpleMeaning}',
             content: verse.simpleMeaning,
             icon: Icons.lightbulb_outline,
           ),
 
           VerseExpandableCard(
-            title: "🌱 Life Lesson",
+            title: '🌱 ${strings.lifeLesson}',
             content: verse.lifeLesson,
             icon: Icons.spa_outlined,
           ),
 
           VerseExpandableCard(
-            title: "🌍 Modern Example",
+            title: '🌍 ${strings.modernExample}',
             content: verse.modernExample,
             icon: Icons.public,
           ),
 
           VerseExpandableCard(
-            title: "💭 Reflection",
+            title: '💭 ${strings.reflection}',
             content: verse.reflection,
             icon: Icons.psychology_outlined,
           ),
 
           VerseExpandableCard(
-            title: "🧘 Meditation",
+            title: '🧘 ${strings.meditation}',
             content: verse.meditation,
             icon: Icons.self_improvement,
           ),
 
           if (verse.keywords.isNotEmpty)
             VerseExpandableCard(
-              title: "🔑 Keywords",
+              title: '🔑 ${strings.keywords}',
               content: verse.keywords.join(' • '),
               icon: Icons.key,
             ),
 
           if (verse.explanation != null && verse.explanation!.trim().isNotEmpty)
             VerseExpandableCard(
-              title: "📖 Explanation",
+              title: '📖 ${strings.explanation}',
               content: verse.explanation!,
               icon: Icons.menu_book_outlined,
             ),

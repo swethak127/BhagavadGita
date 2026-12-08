@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../theme/app_theme.dart';
 
 import '../../models/verse.dart';
@@ -76,8 +78,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Verse ${bookmarkedVerse.chapter}.'
-              '${bookmarkedVerse.verse} could not be found.',
+              AppStrings.read(
+                context,
+              ).verseMissing(bookmarkedVerse.chapter, bookmarkedVerse.verse),
             ),
           ),
         );
@@ -104,13 +107,14 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the selected verse.')),
+        SnackBar(content: Text(AppStrings.read(context).openVerseError)),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Scaffold(
       backgroundColor: _colors.surface,
 
@@ -120,7 +124,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          'My Bookmarks',
+          strings.myBookmarks,
           style: TextStyle(
             color: _colors.primary,
             fontSize: 19,
@@ -161,7 +165,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                   Padding(
                     padding: const EdgeInsets.only(left: 4, bottom: 10),
                     child: Text(
-                      'YOUR SAVED WISDOM',
+                      strings.savedWisdom,
                       style: TextStyle(
                         color: _theme.gitaHeading,
                         fontSize: 12,
@@ -181,6 +185,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   }
 
   Widget _buildHeader(int count) {
+    final strings = AppStrings.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -196,7 +201,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
             decoration: BoxDecoration(
               color: _colors.primary.withValues(alpha: 0.15),
               shape: BoxShape.circle,
-              border: Border.all(color: _colors.primary.withValues(alpha: 0.55)),
+              border: Border.all(
+                color: _colors.primary.withValues(alpha: 0.55),
+              ),
             ),
             child: Icon(Icons.bookmark, size: 29, color: _colors.primary),
           ),
@@ -208,7 +215,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Saved Verses',
+                  strings.savedVerses,
                   style: TextStyle(
                     color: _theme.gitaHeading,
                     fontSize: 19,
@@ -219,7 +226,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 const SizedBox(height: 5),
 
                 Text(
-                  '$count ${count == 1 ? 'verse' : 'verses'} saved for reflection',
+                  strings.savedCount(count),
                   style: TextStyle(
                     color: _theme.gitaBody.withValues(alpha: 0.85),
                     fontSize: 13,
@@ -235,6 +242,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   }
 
   Widget _buildBookmarkCard(Verse verse) {
+    final strings = AppStrings.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -259,7 +267,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: _colors.primary.withValues(alpha: 0.15),
-                    border: Border.all(color: _colors.primary.withValues(alpha: 0.65)),
+                    border: Border.all(
+                      color: _colors.primary.withValues(alpha: 0.65),
+                    ),
                   ),
                   child: Center(
                     child: Text(
@@ -280,7 +290,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Chapter ${verse.chapter}  •  Verse ${verse.verse}',
+                        strings.verseReference(verse.chapter, verse.verse),
                         style: TextStyle(
                           color: _theme.gitaHeading,
                           fontSize: 15,
@@ -317,7 +327,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                                 color: _colors.primary.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: _colors.primary.withValues(alpha: 0.30),
+                                  color: _colors.primary.withValues(
+                                    alpha: 0.30,
+                                  ),
                                 ),
                               ),
                               child: Text(
@@ -351,6 +363,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   }
 
   Widget _buildEmptyState() {
+    final strings = AppStrings.of(context);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
@@ -371,15 +384,21 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: _colors.primary.withValues(alpha: 0.13),
-                  border: Border.all(color: _colors.primary.withValues(alpha: 0.45)),
+                  border: Border.all(
+                    color: _colors.primary.withValues(alpha: 0.45),
+                  ),
                 ),
-                child: Icon(Icons.bookmark_border, size: 42, color: _colors.primary),
+                child: Icon(
+                  Icons.bookmark_border,
+                  size: 42,
+                  color: _colors.primary,
+                ),
               ),
 
               const SizedBox(height: 22),
 
               Text(
-                'Your Saved Verses',
+                strings.yourSavedVerses,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _theme.gitaHeading,
@@ -391,12 +410,13 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               const SizedBox(height: 10),
 
               Text(
-                'You have not bookmarked any verses yet.\n\n'
-                'While reading the Bhagavad Gita, '
-                'tap the bookmark icon to save verses '
-                'that inspire you.',
+                strings.emptyBookmarks,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: _theme.gitaBody, fontSize: 14, height: 1.65),
+                style: TextStyle(
+                  color: _theme.gitaBody,
+                  fontSize: 14,
+                  height: 1.65,
+                ),
               ),
 
               const SizedBox(height: 24),
@@ -406,7 +426,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                   Navigator.pop(context);
                 },
                 icon: const Icon(Icons.menu_book_outlined),
-                label: const Text('Read the Gita'),
+                label: Text(strings.readGita),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _colors.primary,
                   foregroundColor: _colors.onPrimary,
