@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../theme/app_theme.dart';
+
 import '../../services/notification_service.dart';
 import '../../theme/theme_provider.dart';
 import '../../theme/language_provider.dart';
@@ -24,10 +26,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   static const String notificationsKey = 'daily_notifications';
   static const String notificationTimeKey = 'daily_notification_time';
 
-  static const Color peacockBlue = Color(0xFF062D35);
-  static const Color gold = Color(0xFFD9B45B);
-  static const Color warmGold = Color(0xFFFFE6A3);
-  static const Color ivory = Color(0xFFFFF8E7);
+  ThemeData get _theme => Theme.of(context);
+  ColorScheme get _colors => _theme.colorScheme;
 
   bool notifications = true;
   double fontSize = 18;
@@ -74,19 +74,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       initialTime: initialTime,
       helpText: 'Select daily verse reminder time',
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: peacockBlue,
-              onPrimary: ivory,
-              surface: ivory,
-              onSurface: peacockBlue,
-            ),
-          ),
-          child: child!,
-        );
-      },
     );
 
     if (selectedTime == null || !mounted) return;
@@ -216,16 +203,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final strings = AppStrings.of(context);
 
     return Scaffold(
-      backgroundColor: peacockBlue,
+      backgroundColor: _theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: peacockBlue,
-        foregroundColor: gold,
+        backgroundColor: _colors.surface,
+        foregroundColor: _colors.primary,
         elevation: 0,
         centerTitle: true,
         title: Text(
           strings.settings,
-          style: const TextStyle(
-            color: gold,
+          style: TextStyle(
+            color: _colors.primary,
             fontSize: 19,
             fontWeight: FontWeight.bold,
           ),
@@ -235,7 +222,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         fit: StackFit.expand,
         children: [
           Image.asset('assets/images/home_hero.png', fit: BoxFit.cover),
-          Container(color: peacockBlue.withValues(alpha: 0.89)),
+          Container(
+            color: _theme.scaffoldBackgroundColor.withValues(alpha: 0.89),
+          ),
           ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 30),
             children: [
@@ -268,14 +257,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: peacockBlue.withValues(alpha: 0.96),
+        color: _colors.surface.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: gold.withValues(alpha: 0.60)),
+        border: Border.all(color: _colors.primary.withValues(alpha: 0.60)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.settings_outlined, color: gold, size: 34),
-          SizedBox(width: 16),
+          Icon(Icons.settings_outlined, color: _colors.primary, size: 34),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,15 +272,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text(
                   'Personalise Your Experience',
                   style: TextStyle(
-                    color: warmGold,
+                    color: _theme.gitaHeading,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 Text(
                   'Make your Gita reading experience your own.',
-                  style: TextStyle(color: ivory, fontSize: 13, height: 1.4),
+                  style: TextStyle(color: _theme.gitaBody, fontSize: 13, height: 1.4),
                 ),
               ],
             ),
@@ -306,8 +295,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       padding: const EdgeInsets.only(left: 4),
       child: Text(
         title.toUpperCase(),
-        style: const TextStyle(
-          color: warmGold,
+        style: TextStyle(
+          color: _theme.gitaHeading,
           fontSize: 12,
           fontWeight: FontWeight.bold,
           letterSpacing: 1.4,
@@ -319,9 +308,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildSettingsCard({required Widget child}) {
     return Container(
       decoration: BoxDecoration(
-        color: peacockBlue.withValues(alpha: 0.96),
+        color: _colors.surface.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: gold.withValues(alpha: 0.42)),
+        border: Border.all(color: _colors.primary.withValues(alpha: 0.42)),
       ),
       clipBehavior: Clip.antiAlias,
       child: child,
@@ -337,11 +326,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Consumer<ThemeProvider>(
             builder: (context, theme, child) {
               return SwitchListTile(
-                secondary: const Icon(Icons.dark_mode_outlined, color: gold),
+                secondary: Icon(Icons.dark_mode_outlined, color: _colors.primary),
                 title: Text(
                   strings.darkMode,
-                  style: const TextStyle(
-                    color: warmGold,
+                  style: TextStyle(
+                    color: _theme.gitaHeading,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -350,15 +339,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ? strings.darkThemeEnabled
                       : strings.useLightTheme,
                   style: TextStyle(
-                    color: ivory.withValues(alpha: 0.75),
+                    color: _theme.gitaBody.withValues(alpha: 0.75),
                     fontSize: 12,
                   ),
                 ),
                 value: theme.darkMode,
-                activeThumbColor: gold,
-                activeTrackColor: gold.withValues(alpha: 0.40),
-                inactiveThumbColor: ivory,
-                inactiveTrackColor: ivory.withValues(alpha: 0.20),
+                activeThumbColor: _colors.primary,
+                activeTrackColor: _colors.primary.withValues(alpha: 0.40),
+                inactiveThumbColor: _theme.gitaBody,
+                inactiveTrackColor: _theme.gitaBody.withValues(alpha: 0.20),
                 onChanged: theme.toggleTheme,
               );
             },
@@ -380,21 +369,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.text_fields, color: gold),
+              Icon(Icons.text_fields, color: _colors.primary),
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
                   strings.fontSize,
-                  style: const TextStyle(
-                    color: warmGold,
+                  style: TextStyle(
+                    color: _theme.gitaHeading,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
               Text(
                 '${fontSize.round()} ${strings.px}',
-                style: const TextStyle(
-                  color: gold,
+                style: TextStyle(
+                  color: _colors.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -404,7 +393,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Text(
             strings.adjustReadingTextSize,
             style: TextStyle(
-              color: ivory.withValues(alpha: 0.75),
+              color: _theme.gitaBody.withValues(alpha: 0.75),
               fontSize: 12,
             ),
           ),
@@ -414,9 +403,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             max: 30,
             divisions: 8,
             label: fontSize.round().toString(),
-            activeColor: gold,
-            inactiveColor: ivory.withValues(alpha: 0.20),
-            thumbColor: warmGold,
+            activeColor: _colors.primary,
+            inactiveColor: _theme.gitaBody.withValues(alpha: 0.20),
+            thumbColor: _theme.gitaHeading,
             onChanged: (value) {
               setState(() {
                 fontSize = value;
@@ -427,11 +416,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('A', style: TextStyle(color: ivory, fontSize: 12)),
-              const Text(
+              Text('A', style: TextStyle(color: _theme.gitaBody, fontSize: 12)),
+              Text(
                 'A',
                 style: TextStyle(
-                  color: warmGold,
+                  color: _theme.gitaHeading,
                   fontSize: 23,
                   fontWeight: FontWeight.bold,
                 ),
@@ -457,18 +446,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Column(
         children: [
           ListTile(
-            leading: const Icon(Icons.language_outlined, color: gold),
+            leading: Icon(Icons.language_outlined, color: _colors.primary),
             title: Text(
               strings.languageLabel,
-              style: const TextStyle(
-                color: warmGold,
+              style: TextStyle(
+                color: _theme.gitaHeading,
                 fontWeight: FontWeight.w600,
               ),
             ),
             subtitle: Text(
               strings.choosePreferredLanguage,
               style: TextStyle(
-                color: ivory.withValues(alpha: 0.70),
+                color: _theme.gitaBody.withValues(alpha: 0.70),
                 fontSize: 12,
               ),
             ),
@@ -477,9 +466,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 return DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: languageProvider.language,
-                    dropdownColor: peacockBlue,
-                    iconEnabledColor: gold,
-                    style: const TextStyle(color: warmGold, fontSize: 13),
+                    dropdownColor: _colors.surface,
+                    iconEnabledColor: _colors.primary,
+                    style: TextStyle(color: _theme.gitaHeading, fontSize: 13),
                     items: const [
                       DropdownMenuItem(
                         value: 'English',
@@ -505,11 +494,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildDivider(),
 
           SwitchListTile(
-            secondary: const Icon(Icons.notifications_outlined, color: gold),
+            secondary: Icon(Icons.notifications_outlined, color: _colors.primary),
             title: Text(
               strings.dailyVerseNotification,
-              style: const TextStyle(
-                color: warmGold,
+              style: TextStyle(
+                color: _theme.gitaHeading,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -518,34 +507,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? strings.dailyVerseRemindersEnabled
                   : strings.dailyVerseRemindersDisabled,
               style: TextStyle(
-                color: ivory.withValues(alpha: 0.70),
+                color: _theme.gitaBody.withValues(alpha: 0.70),
                 fontSize: 12,
               ),
             ),
             value: notifications,
-            activeThumbColor: gold,
-            activeTrackColor: gold.withValues(alpha: 0.40),
-            inactiveThumbColor: ivory,
-            inactiveTrackColor: ivory.withValues(alpha: 0.20),
+            activeThumbColor: _colors.primary,
+            activeTrackColor: _colors.primary.withValues(alpha: 0.40),
+            inactiveThumbColor: _theme.gitaBody,
+            inactiveTrackColor: _theme.gitaBody.withValues(alpha: 0.20),
             onChanged: toggleNotifications,
           ),
 
           _buildDivider(),
 
           ListTile(
-            leading: const Icon(Icons.access_time_outlined, color: gold),
-            title: const Text(
+            leading: Icon(Icons.access_time_outlined, color: _colors.primary),
+            title: Text(
               'Daily reminder time',
-              style: TextStyle(color: warmGold, fontWeight: FontWeight.w600),
+              style: TextStyle(color: _theme.gitaHeading, fontWeight: FontWeight.w600),
             ),
             subtitle: Text(
               'Receive your daily verse at ${selectedTime.format(context)}',
               style: TextStyle(
-                color: ivory.withValues(alpha: 0.70),
+                color: _theme.gitaBody.withValues(alpha: 0.70),
                 fontSize: 12,
               ),
             ),
-            trailing: const Icon(Icons.chevron_right, color: gold),
+            trailing: Icon(Icons.chevron_right, color: _colors.primary),
             enabled: notifications,
             onTap: notifications ? chooseNotificationTime : null,
           ),
@@ -606,21 +595,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required VoidCallback onTap,
   }) {
     return ListTile(
-      leading: Icon(icon, color: gold),
+      leading: Icon(icon, color: _colors.primary),
       title: Text(
         title,
-        style: const TextStyle(color: warmGold, fontWeight: FontWeight.w600),
+        style: TextStyle(color: _theme.gitaHeading, fontWeight: FontWeight.w600),
       ),
       subtitle: subtitle == null
           ? null
           : Text(
               subtitle,
               style: TextStyle(
-                color: ivory.withValues(alpha: 0.70),
+                color: _theme.gitaBody.withValues(alpha: 0.70),
                 fontSize: 12,
               ),
             ),
-      trailing: const Icon(Icons.chevron_right, color: gold),
+      trailing: Icon(Icons.chevron_right, color: _colors.primary),
       onTap: onTap,
     );
   }
@@ -630,7 +619,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       height: 1,
       indent: 16,
       endIndent: 16,
-      color: gold.withValues(alpha: 0.20),
+      color: _colors.primary.withValues(alpha: 0.20),
     );
   }
 }

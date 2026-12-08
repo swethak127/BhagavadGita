@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_theme.dart';
+
 class VerseActions extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback onNext;
@@ -19,12 +21,12 @@ class VerseActions extends StatelessWidget {
     required this.canGoNext,
   });
 
-  static const Color peacockBlue = Color(0xFF062D35);
-  static const Color antiqueGold = Color(0xFFD9B45B);
-  static const Color ivory = Color(0xFFFFF8E7);
-
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
     return Column(
       children: [
         // Share and Explain buttons
@@ -36,8 +38,8 @@ class VerseActions extends StatelessWidget {
                 icon: const Icon(Icons.share, size: 18),
                 label: const Text('Share'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: ivory,
-                  foregroundColor: peacockBlue,
+                  backgroundColor: isDark ? AppTheme.ivory : colors.surface,
+                  foregroundColor: isDark ? AppTheme.peacockBlue : colors.primary,
                   elevation: 0,
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(
@@ -63,8 +65,8 @@ class VerseActions extends StatelessWidget {
                 icon: const Icon(Icons.auto_awesome, size: 18),
                 label: const Text('Explain'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: antiqueGold,
-                  foregroundColor: peacockBlue,
+                  backgroundColor: colors.primary,
+                  foregroundColor: isDark ? AppTheme.peacockBlue : colors.onPrimary,
                   elevation: 0,
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(
@@ -95,13 +97,13 @@ class VerseActions extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back, size: 17),
                 label: const Text('Previous'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: antiqueGold,
-                  disabledForegroundColor: ivory.withValues(alpha: 0.30),
-                  backgroundColor: peacockBlue.withValues(alpha: 0.55),
+                  foregroundColor: colors.primary,
+                  disabledForegroundColor: theme.gitaBody.withValues(alpha: 0.30),
+                  backgroundColor: colors.surface.withValues(alpha: 0.55),
                   side: BorderSide(
                     color: canGoPrevious
-                        ? antiqueGold
-                        : antiqueGold.withValues(alpha: 0.25),
+                        ? colors.primary
+                        : colors.primary.withValues(alpha: 0.25),
                   ),
                   minimumSize: const Size(0, 46),
                   shape: RoundedRectangleBorder(
@@ -123,13 +125,13 @@ class VerseActions extends StatelessWidget {
                 icon: const Icon(Icons.arrow_forward, size: 17),
                 label: const Text('Next'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: antiqueGold,
-                  disabledForegroundColor: ivory.withValues(alpha: 0.30),
-                  backgroundColor: peacockBlue.withValues(alpha: 0.55),
+                  foregroundColor: colors.primary,
+                  disabledForegroundColor: theme.gitaBody.withValues(alpha: 0.30),
+                  backgroundColor: colors.surface.withValues(alpha: 0.55),
                   side: BorderSide(
                     color: canGoNext
-                        ? antiqueGold
-                        : antiqueGold.withValues(alpha: 0.25),
+                        ? colors.primary
+                        : colors.primary.withValues(alpha: 0.25),
                   ),
                   minimumSize: const Size(0, 46),
                   shape: RoundedRectangleBorder(
