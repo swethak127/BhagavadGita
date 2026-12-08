@@ -1,6 +1,5 @@
 import json
-import glob
-import os
+from pathlib import Path
 
 EXPECTED = {
     1: 47,
@@ -23,17 +22,31 @@ EXPECTED = {
     18: 78,
 }
 
-folder = "assets/verses"
+folder = Path(__file__).resolve().parent / "assets" / "verses"
 
 total = 0
 errors = 0
 
-files = sorted(glob.glob(f"{folder}/chapter_*.json"))
+expected_files = {
+    f"chapter_{chapter}.json": chapter for chapter in EXPECTED
+}
+files = {path.name: path for path in folder.glob("chapter_*.json")}
+
+for filename in sorted(expected_files.keys() - files.keys()):
+    print(f"❌ Missing chapter file: {filename}")
+    errors += 1
+
+for filename in sorted(files.keys() - expected_files.keys()):
+    print(f"❌ Unexpected chapter file: {filename}")
+    errors += 1
 
 print(f"Found {len(files)} chapter JSON files\n")
 
-for file in files:
-    filename = os.path.basename(file)
+for filename, chapter in expected_files.items():
+    if filename not in files:
+        continue
+
+    file = files[filename]
 
     try:
         with open(file, encoding="utf-8") as f:
@@ -48,15 +61,20 @@ for file in files:
         errors += 1
         continue
 
+    if any(not isinstance(item, dict) for item in data):
+        print(f"❌ {filename}: Every entry must be a JSON object")
+        errors += 1
+        continue
+
     # Separate introductions from numbered verses
     introductions = [
         item for item in data
-        if isinstance(item, dict) and item.get("type") == "introduction"
+        if item.get("type") == "introduction"
     ]
 
     verses = [
         item for item in data
-        if isinstance(item, dict) and item.get("type") != "introduction"
+        if item.get("type") != "introduction"
     ]
 
     print(f"{filename}: {len(verses)} verses", end="")
@@ -93,55 +111,22 @@ for file in files:
         else:
             print("  ✅ Introduction data valid")
 
-    # Get chapter numbers only from actual verses
-    chapters = set(
-        verse.get("chapter")
-        for verse in verses
-    )
+    if any(type(verse.get("chapter")) is not int or
+           verse["chapter"] != chapter for verse in verses):
+        print(f"  ❌ {filename}: Expected chapter number {chapter} on every verse")
+        errors += 1
 
-    for chapter in chapters:
+    expected_count = EXPECTED[chapter]
+    if len(verses) != expected_count:
+        print(f"  ❌ {filename}: Expected {expected_count} verses, found {len(verses)}")
+        errors += 1
 
-        if chapter not in EXPECTED:
-            print(f"  ❌ Unexpected chapter number: {chapter}")
-            errors += 1
-            continue
-
-        expected_count = EXPECTED[chapter]
-
-        # Validate verse count
-        if len(verses) != expected_count:
-            print(
-                f"  ❌ Chapter {chapter}: "
-                f"expected {expected_count}, found {len(verses)}"
-            )
-            errors += 1
-        else:
-            print(
-                f"  ✅ Chapter {chapter}: "
-                f"verse count correct"
-            )
-
-        # Validate verse numbers
-        verse_numbers = [
-            verse.get("verse")
-            for verse in verses
-        ]
-
-        expected_numbers = list(
-            range(1, expected_count + 1)
-        )
-
-        if sorted(verse_numbers) != expected_numbers:
-            print(
-                f"  ❌ Chapter {chapter}: "
-                f"missing or incorrect verse numbers"
-            )
-            errors += 1
-        else:
-            print(
-                f"  ✅ Verse numbers "
-                f"1-{expected_count} present"
-            )
+    verse_numbers = [verse.get("verse") for verse in verses]
+    expected_numbers = list(range(1, expected_count + 1))
+    if (any(type(number) is not int for number in verse_numbers)
+            or sorted(verse_numbers) != expected_numbers):
+        print(f"  ❌ {filename}: Expected verse numbers 1–{expected_count}, once each")
+        errors += 1
 
     total += len(verses)
 
@@ -154,3 +139,4 @@ if total == 700 and errors == 0:
     print("🎉 SUCCESS: All 18 chapters and 700 verses are valid!")
 else:
     print("❌ Validation failed. Please check the errors above.")
+    raise SystemExit(1)
