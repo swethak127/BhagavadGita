@@ -112,6 +112,7 @@ class _VerseDetailScreenState extends State<VerseDetailScreen> {
 
   Future<void> shareVerse() async {
     final strings = AppStrings.read(context);
+    final content = currentVerse.localized(strings.language);
     await SharePlus.instance.share(
       ShareParams(
         text:
@@ -122,7 +123,7 @@ ${strings.verseReference(currentVerse.chapter, currentVerse.verse)}
 
 ${currentVerse.sanskrit}
 
-${currentVerse.translation}
+${content.translation}
 ''',
       ),
     );

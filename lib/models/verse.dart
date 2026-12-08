@@ -16,6 +16,24 @@ class Verse {
   final String storyTitle;
   final String story;
   final String storyLesson;
+  final Map<String, dynamic> _translations;
+  final Verse? _baseVerse;
+
+  static const _translatableFields = {
+    'translation',
+    'commentary',
+    'explanation',
+    'wordMeaning',
+    'simpleMeaning',
+    'lifeLesson',
+    'modernExample',
+    'reflection',
+    'meditation',
+    'keywords',
+    'storyTitle',
+    'story',
+    'storyLesson',
+  };
 
   Verse({
     required this.chapter,
@@ -35,9 +53,13 @@ class Verse {
     required this.story,
     required this.storyLesson,
     this.explanation,
+    this._translations = const {},
+    this._baseVerse,
   });
 
-  factory Verse.fromJson(Map<String, dynamic> json) {
+  factory Verse.fromJson(Map<String, dynamic> json) => Verse._decode(json);
+
+  static Verse _decode(Map<String, dynamic> json, {Verse? baseVerse}) {
     return Verse(
       chapter: json['chapter'],
       verse: json['verse'],
@@ -58,8 +80,42 @@ class Verse {
       storyTitle: json['storyTitle'] ?? '',
       story: json['story'] ?? '',
       storyLesson: json['storyLesson'] ?? '',
+      baseVerse: baseVerse,
+      translations: json['translations'] is Map<String, dynamic>
+          ? json['translations'] as Map<String, dynamic>
+          : const {},
     );
   }
+
+  /// Selects the available translated fields, falling back to the base verse.
+  Verse localized(String languageCode) {
+    final baseVerse = _baseVerse ?? this;
+    final translations = _translations[languageCode];
+    if (translations is! Map<String, dynamic>) return baseVerse;
+
+    final data = baseVerse.toJson();
+    for (final field in _translatableFields) {
+      final value = translations[field];
+      if (value is String &&
+          value.trim().isNotEmpty &&
+          field != 'wordMeaning' &&
+          field != 'keywords') {
+        data[field] = value;
+      } else if (field == 'keywords' &&
+          value is List &&
+          value.isNotEmpty &&
+          value.every((word) => word is String)) {
+        data[field] = value;
+      } else if (field == 'wordMeaning' &&
+          value is Map<String, dynamic> &&
+          value.values.every((meaning) => meaning is String)) {
+        data[field] = {...?baseVerse.wordMeaning, ...value};
+      }
+    }
+
+    return Verse._decode(data, baseVerse: baseVerse);
+  }
+
   Map<String, dynamic> toJson() {
     return {
       "chapter": chapter,
@@ -79,6 +135,7 @@ class Verse {
       'storyTitle': storyTitle,
       'story': story,
       'storyLesson': storyLesson,
+      if (_translations.isNotEmpty) 'translations': _translations,
     };
   }
 }

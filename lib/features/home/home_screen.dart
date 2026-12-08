@@ -150,6 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
     Verse verse,
     AppStrings strings,
   ) {
+    final content = verse.localized(strings.language);
     final colors = _HomePalette.from(context);
 
     return Card(
@@ -265,12 +266,10 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 12),
 
               Text(
-                verse.translation,
+                content.translation,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  height: 1.6,
-                  color: colors.bodyText,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(height: 1.6, color: colors.bodyText),
               ),
 
               const SizedBox(height: 16),
@@ -440,9 +439,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.secondaryText),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colors.secondaryText),
               ),
             ],
           ),

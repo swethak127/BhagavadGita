@@ -163,9 +163,8 @@ class VerseListScreen extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text(
                     strings.availableVerses(availableVerses, expectedVerses),
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colors.secondaryText,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colors.secondaryText),
                   ),
                 ],
               ),
@@ -243,9 +242,8 @@ class VerseListScreen extends StatelessWidget {
 
             Text(
               introduction.translation,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(height: 1.6, color: colors.text),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(height: 1.6, color: colors.text),
             ),
           ],
         ),
@@ -293,6 +291,7 @@ class VerseListScreen extends StatelessWidget {
     _VerseListPalette colors,
   ) {
     final strings = AppStrings.of(context);
+    final content = verse.localized(strings.language);
     return Card(
       margin: const EdgeInsets.only(bottom: 13),
       color: colors.card,
@@ -360,21 +359,19 @@ class VerseListScreen extends StatelessWidget {
                     const SizedBox(height: 6),
 
                     Text(
-                      verse.translation,
+                      content.translation,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        height: 1.5,
-                        color: colors.text,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(height: 1.5, color: colors.text),
                     ),
 
-                    if (verse.keywords.isNotEmpty) ...[
+                    if (content.keywords.isNotEmpty) ...[
                       const SizedBox(height: 9),
                       Wrap(
                         spacing: 6,
                         runSpacing: 5,
-                        children: verse.keywords
+                        children: content.keywords
                             .take(3)
                             .map(
                               (keyword) => Container(

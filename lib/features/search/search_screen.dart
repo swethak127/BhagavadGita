@@ -60,9 +60,8 @@ class _SearchScreenState extends State<SearchScreen> {
       return;
     }
 
-    final chapterVerseMatch = RegExp(
-      r'^(\d+)\s*:\s*(\d+)$',
-    ).firstMatch(searchQuery);
+    final chapterVerseMatch = RegExp(r'^(\d+)\s*:\s*(\d+)$')
+        .firstMatch(searchQuery);
 
     if (chapterVerseMatch != null) {
       final chapter = int.parse(chapterVerseMatch.group(1)!);
@@ -78,22 +77,31 @@ class _SearchScreenState extends State<SearchScreen> {
       return;
     }
 
+    final language = AppStrings.read(context).language;
     setState(() {
       filteredVerses = allVerses.where((verse) {
-        return verse.translation.toLowerCase().contains(searchQuery) ||
-            verse.sanskrit.toLowerCase().contains(searchQuery) ||
-            verse.transliteration.toLowerCase().contains(searchQuery) ||
-            verse.simpleMeaning.toLowerCase().contains(searchQuery) ||
-            verse.lifeLesson.toLowerCase().contains(searchQuery) ||
-            verse.modernExample.toLowerCase().contains(searchQuery) ||
-            verse.reflection.toLowerCase().contains(searchQuery) ||
-            verse.keywords.any(
-              (keyword) => keyword.toLowerCase().contains(searchQuery),
-            ) ||
-            verse.chapter.toString() == searchQuery ||
-            verse.verse.toString() == searchQuery;
+        final localized = verse.localized(language);
+        return _matchesVerse(verse, searchQuery) ||
+            (!identical(verse, localized) &&
+                _matchesVerse(localized, searchQuery));
       }).toList();
     });
+  }
+
+  bool _matchesVerse(Verse verse, String query) {
+    final searchable = [
+      verse.translation,
+      verse.sanskrit,
+      verse.transliteration,
+      verse.simpleMeaning,
+      verse.lifeLesson,
+      verse.modernExample,
+      verse.reflection,
+      ...verse.keywords,
+    ];
+    return searchable.any((text) => text.toLowerCase().contains(query)) ||
+        verse.chapter.toString() == query ||
+        verse.verse.toString() == query;
   }
 
   Widget _highlightText(String text, String query) {
@@ -149,9 +157,8 @@ class _SearchScreenState extends State<SearchScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppStrings.read(
-                context,
-              ).verseMissing(selectedVerse.chapter, selectedVerse.verse),
+              AppStrings.read(context)
+                  .verseMissing(selectedVerse.chapter, selectedVerse.verse),
             ),
           ),
         );
@@ -312,6 +319,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildResultCard(BuildContext context, Verse verse) {
     final strings = AppStrings.of(context);
+    final content = verse.localized(strings.language);
     final theme = Theme.of(context);
 
     return Card(
@@ -355,13 +363,13 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    _highlightText(verse.translation, controller.text),
-                    if (verse.keywords.isNotEmpty) ...[
+                    _highlightText(content.translation, controller.text),
+                    if (content.keywords.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 6,
                         runSpacing: 5,
-                        children: verse.keywords
+                        children: content.keywords
                             .take(3)
                             .map(
                               (keyword) => Container(
