@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../models/chapter.dart';
 import '../../repositories/gita_repository.dart';
 import '../../theme/app_theme.dart';
@@ -12,6 +14,7 @@ class ChaptersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final colors = _ChapterPalette.from(context);
 
     return Scaffold(
@@ -20,7 +23,7 @@ class ChaptersScreen extends StatelessWidget {
         foregroundColor: colors.accent,
         elevation: 0,
         title: Text(
-          'Bhagavad Gita',
+          strings.appTitle,
           style: TextStyle(fontWeight: FontWeight.bold, color: colors.accent),
         ),
         centerTitle: true,
@@ -44,7 +47,8 @@ class ChaptersScreen extends StatelessWidget {
               }
 
               if (snapshot.hasError) {
-                return _buildErrorState(context, snapshot.error, colors);
+                debugPrint('Chapter list: ${snapshot.error}');
+                return _buildErrorState(context, colors);
               }
 
               final chapters = snapshot.data ?? [];
@@ -52,7 +56,7 @@ class ChaptersScreen extends StatelessWidget {
               if (chapters.isEmpty) {
                 return Center(
                   child: Text(
-                    'No chapters found.',
+                    strings.noChapters,
                     style: TextStyle(fontSize: 18, color: colors.text),
                   ),
                 );
@@ -80,6 +84,7 @@ class ChaptersScreen extends StatelessWidget {
     int chapterCount,
     _ChapterPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Card(
       color: colors.card,
       elevation: 5,
@@ -113,7 +118,7 @@ class ChaptersScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Explore the Gita',
+                    strings.exploreGita,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colors.heading,
@@ -121,7 +126,7 @@ class ChaptersScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '$chapterCount chapters • 700 verses',
+                    "${strings.chaptersCount(chapterCount)} • ${strings.versesCount(700)}",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: colors.secondaryText,
                     ),
@@ -140,6 +145,7 @@ class ChaptersScreen extends StatelessWidget {
     Chapter chapter,
     _ChapterPalette colors,
   ) {
+    final strings = AppStrings.of(context);
     return Card(
       margin: const EdgeInsets.only(bottom: 13),
       color: colors.card,
@@ -193,7 +199,7 @@ class ChaptersScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Chapter ${chapter.number}',
+                      strings.chapter(chapter.number),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: colors.heading,
@@ -224,7 +230,7 @@ class ChaptersScreen extends StatelessWidget {
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          '${chapter.versesCount} verses',
+                          strings.versesCount(chapter.versesCount),
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: colors.secondaryText),
                         ),
@@ -242,11 +248,8 @@ class ChaptersScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildErrorState(
-    BuildContext context,
-    Object? error,
-    _ChapterPalette colors,
-  ) {
+  Widget _buildErrorState(BuildContext context, _ChapterPalette colors) {
+    final strings = AppStrings.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -264,19 +267,13 @@ class ChaptersScreen extends StatelessWidget {
                 Icon(Icons.error_outline, size: 48, color: colors.accent),
                 const SizedBox(height: 16),
                 Text(
-                  'Could not load the chapters.',
+                  strings.loadChaptersError,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: colors.heading,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '$error',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: colors.secondaryText),
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -287,7 +284,7 @@ class ChaptersScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('Go Back'),
+                  child: Text(strings.goBack),
                 ),
               ],
             ),

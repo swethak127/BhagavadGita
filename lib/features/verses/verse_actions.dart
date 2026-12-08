@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../theme/app_theme.dart';
 
 class VerseActions extends StatelessWidget {
@@ -23,6 +25,7 @@ class VerseActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
@@ -36,10 +39,12 @@ class VerseActions extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: onShare,
                 icon: const Icon(Icons.share, size: 18),
-                label: const Text('Share'),
+                label: Text(strings.share),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isDark ? AppTheme.ivory : colors.surface,
-                  foregroundColor: isDark ? AppTheme.peacockBlue : colors.primary,
+                  foregroundColor: isDark
+                      ? AppTheme.peacockBlue
+                      : colors.primary,
                   elevation: 0,
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(
@@ -63,10 +68,12 @@ class VerseActions extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: onExplain,
                 icon: const Icon(Icons.auto_awesome, size: 18),
-                label: const Text('Explain'),
+                label: Text(strings.explain),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: colors.primary,
-                  foregroundColor: isDark ? AppTheme.peacockBlue : colors.onPrimary,
+                  foregroundColor: isDark
+                      ? AppTheme.peacockBlue
+                      : colors.onPrimary,
                   elevation: 0,
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(
@@ -95,10 +102,12 @@ class VerseActions extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: canGoPrevious ? onPrevious : null,
                 icon: const Icon(Icons.arrow_back, size: 17),
-                label: const Text('Previous'),
+                label: Text(strings.previous),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colors.primary,
-                  disabledForegroundColor: theme.gitaBody.withValues(alpha: 0.30),
+                  disabledForegroundColor: theme.gitaBody.withValues(
+                    alpha: 0.30,
+                  ),
                   backgroundColor: colors.surface.withValues(alpha: 0.55),
                   side: BorderSide(
                     color: canGoPrevious
@@ -123,10 +132,12 @@ class VerseActions extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: canGoNext ? onNext : null,
                 icon: const Icon(Icons.arrow_forward, size: 17),
-                label: const Text('Next'),
+                label: Text(strings.next),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colors.primary,
-                  disabledForegroundColor: theme.gitaBody.withValues(alpha: 0.30),
+                  disabledForegroundColor: theme.gitaBody.withValues(
+                    alpha: 0.30,
+                  ),
                   backgroundColor: colors.surface.withValues(alpha: 0.55),
                   side: BorderSide(
                     color: canGoNext

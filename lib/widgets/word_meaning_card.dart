@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
+
 import '../theme/app_theme.dart';
 
 class WordMeaningCard extends StatelessWidget {
@@ -9,6 +11,7 @@ class WordMeaningCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     if (wordMeaning.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -47,7 +50,7 @@ class WordMeaningCard extends StatelessWidget {
           collapsedIconColor: accentColor,
           leading: Icon(Icons.menu_book_outlined, color: accentColor),
           title: Text(
-            'Word Meaning',
+            strings.wordMeaning,
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,

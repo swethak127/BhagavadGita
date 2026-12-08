@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
+import '../l10n/app_strings.dart';
+
 class VerseHeader extends StatelessWidget {
   final int chapter;
   final int verse;
@@ -9,6 +11,7 @@ class VerseHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final headingColor = isDark ? AppTheme.antiqueGold : AppTheme.deepTeal;
@@ -19,7 +22,7 @@ class VerseHeader extends StatelessWidget {
     return Column(
       children: [
         Text(
-          'Chapter $chapter',
+          strings.chapter(chapter),
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -28,7 +31,7 @@ class VerseHeader extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          'Verse $verse',
+          strings.verse(verse),
           style: TextStyle(
             fontSize: 18,
             color: subtitleColor,
@@ -37,7 +40,7 @@ class VerseHeader extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'Bhagavad Gita',
+          strings.appTitle,
           style: TextStyle(
             fontSize: 14,
             color: subtitleColor.withValues(alpha: 0.75),

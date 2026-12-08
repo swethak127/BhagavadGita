@@ -8,8 +8,10 @@ class LanguageProvider extends ChangeNotifier {
 
   String get language => _language;
 
-  String get languageCode {
-    switch (_language) {
+  String get languageCode => codeFor(language);
+
+  static String codeFor(String? language) {
+    switch (language) {
       case 'Telugu':
         return 'te';
       case 'Hindi':

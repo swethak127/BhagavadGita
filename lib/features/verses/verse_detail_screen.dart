@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../l10n/app_strings.dart';
+
 import '../../models/verse.dart';
 import '../../services/bookmark_service.dart';
 import '../../theme/app_theme.dart';
@@ -82,8 +84,8 @@ class _VerseDetailScreenState extends State<VerseDetailScreen> {
       SnackBar(
         content: Text(
           wasBookmarked
-              ? 'Verse removed from bookmarks'
-              : 'Verse added to bookmarks',
+              ? AppStrings.read(context).bookmarkRemoved
+              : AppStrings.read(context).bookmarkAdded,
         ),
         duration: const Duration(seconds: 1),
       ),
@@ -109,14 +111,14 @@ class _VerseDetailScreenState extends State<VerseDetailScreen> {
   }
 
   Future<void> shareVerse() async {
+    final strings = AppStrings.read(context);
     await SharePlus.instance.share(
       ShareParams(
         text:
             '''
-Bhagavad Gita
+${strings.appTitle}
 
-Chapter ${currentVerse.chapter}
-Verse ${currentVerse.verse}
+${strings.verseReference(currentVerse.chapter, currentVerse.verse)}
 
 ${currentVerse.sanskrit}
 
@@ -137,6 +139,7 @@ ${currentVerse.translation}
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     final colors = _VerseDetailPalette.from(context);
 
     return Scaffold(
@@ -151,7 +154,7 @@ ${currentVerse.translation}
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Chapter ${currentVerse.chapter}',
+              strings.chapter(currentVerse.chapter),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -159,7 +162,7 @@ ${currentVerse.translation}
               ),
             ),
             Text(
-              'Verse ${currentVerse.verse}',
+              strings.verse(currentVerse.verse),
               style: TextStyle(fontSize: 12, color: colors.subtitle),
             ),
           ],
@@ -169,7 +172,9 @@ ${currentVerse.translation}
 
         actions: [
           IconButton(
-            tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark verse',
+            tooltip: isBookmarked
+                ? strings.removeBookmark
+                : strings.bookmarkVerse,
             onPressed: toggleBookmark,
             icon: Icon(
               isBookmarked ? Icons.bookmark : Icons.bookmark_border,
@@ -236,6 +241,7 @@ ${currentVerse.translation}
   }
 
   Widget _buildVerseProgress(BuildContext context, _VerseDetailPalette colors) {
+    final strings = AppStrings.of(context);
     final progress = widget.verses.isEmpty
         ? 0.0
         : (currentIndex + 1) / widget.verses.length;
@@ -254,14 +260,14 @@ ${currentVerse.translation}
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Verse ${currentIndex + 1}',
+                strings.verse(currentIndex + 1),
                 style: TextStyle(
                   color: colors.accent,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                '${widget.verses.length} verses',
+                strings.versesCount(widget.verses.length),
                 style: TextStyle(
                   color: colors.subtitle.withValues(alpha: 0.75),
                   fontSize: 12,

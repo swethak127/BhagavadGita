@@ -1,63 +1,57 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
+
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text("About")),
+      appBar: AppBar(title: Text(strings.about)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
             const Icon(Icons.menu_book, size: 80),
             const SizedBox(height: 16),
-            const Text(
-              "Bhagavad Gita",
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            Text(
+              strings.appTitle,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              "Version 1.0.0",
+              strings.version('1.0.0'),
               style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 24),
-            const Text(
-              "A simple and peaceful way to explore the "
-              "Bhagavad Gita, read its verses, reflect on "
-              "their meanings, and apply their teachings "
-              "to everyday life.",
+            Text(
+              strings.aboutDescription,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, height: 1.6),
+              style: const TextStyle(fontSize: 16, height: 1.6),
             ),
             const SizedBox(height: 28),
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Features",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                strings.features,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             const SizedBox(height: 12),
-            _buildFeature(
-              Icons.menu_book,
-              "Explore all 18 chapters and 700 verses",
-            ),
-            _buildFeature(
-              Icons.search,
-              "Search verses, teachings and keywords",
-            ),
-            _buildFeature(
-              Icons.bookmark,
-              "Save and revisit your favourite verses",
-            ),
-            _buildFeature(Icons.share, "Share verses with others"),
-            _buildFeature(Icons.dark_mode, "Light and dark reading modes"),
+            _buildFeature(Icons.menu_book, strings.aboutRead),
+            _buildFeature(Icons.search, strings.aboutSearch),
+            _buildFeature(Icons.bookmark, strings.aboutSave),
+            _buildFeature(Icons.share, strings.aboutShare),
+            _buildFeature(Icons.dark_mode, strings.aboutThemes),
             const SizedBox(height: 28),
             Text(
-              "Made for reading, reflection and learning.",
+              strings.aboutFooter,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,

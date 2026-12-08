@@ -3,6 +3,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../l10n/app_strings.dart';
+import '../theme/language_provider.dart';
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _notifications =
@@ -105,23 +109,28 @@ class NotificationService {
         throw ArgumentError('Invalid notification time.');
       }
 
+      final prefs = await SharedPreferences.getInstance();
+      final strings = AppStrings(
+        LanguageProvider.codeFor(prefs.getString(LanguageProvider.languageKey)),
+      );
+
       await _notifications.cancel(_dailyReminderId);
 
       await _notifications.zonedSchedule(
         _dailyReminderId,
-        'Bhagavad Gita',
-        'Take a moment to read today’s verse.',
+        strings.appTitle,
+        strings.reminderBody,
         _nextInstanceOfTime(hour, minute),
-        const NotificationDetails(
+        NotificationDetails(
           android: AndroidNotificationDetails(
             'daily_verse_channel',
-            'Daily Verse',
-            channelDescription: 'Daily Bhagavad Gita verse reminders',
+            strings.dailyVerse,
+            channelDescription: strings.reminderChannelDescription,
             importance: Importance.high,
             priority: Priority.high,
           ),
-          iOS: DarwinNotificationDetails(),
-          macOS: DarwinNotificationDetails(),
+          iOS: const DarwinNotificationDetails(),
+          macOS: const DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,

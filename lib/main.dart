@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'firebase_options.dart';
+import 'l10n/app_strings.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
 import 'theme/language_provider.dart';
@@ -207,16 +209,19 @@ class GitaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
-    final languageProvider = context.watch<LanguageProvider>();
+    final strings = AppStrings.of(context);
 
     return MaterialApp(
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
-      title: 'Bhagavad Gita',
+      title: strings.appTitle,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: theme.darkMode ? ThemeMode.dark : ThemeMode.light,
-      locale: Locale(languageProvider.languageCode),
+      // Flutter's built-in controls do not provide Sanskrit translations.
+      locale: Locale(strings.language == 'sa' ? 'hi' : strings.language),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('en'), Locale('te'), Locale('hi')],
       home: const HomeScreen(),
     );
   }
