@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_theme.dart';
+
 import '../../models/verse.dart';
 import '../../repositories/gita_repository.dart';
 import '../../services/bookmark_service.dart';
@@ -20,10 +22,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
 
   bool loading = true;
 
-  static const Color peacockBlue = Color(0xFF062D35);
-  static const Color gold = Color(0xFFD9B45B);
-  static const Color warmGold = Color(0xFFFFE6A3);
-  static const Color ivory = Color(0xFFFFF8E7);
+  ThemeData get _theme => Theme.of(context);
+  ColorScheme get _colors => _theme.colorScheme;
 
   @override
   void initState() {
@@ -112,17 +112,17 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: peacockBlue,
+      backgroundColor: _colors.surface,
 
       appBar: AppBar(
-        backgroundColor: peacockBlue,
-        foregroundColor: gold,
+        backgroundColor: _colors.surface,
+        foregroundColor: _colors.primary,
         elevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'My Bookmarks',
           style: TextStyle(
-            color: gold,
+            color: _colors.primary,
             fontSize: 19,
             fontWeight: FontWeight.bold,
           ),
@@ -134,20 +134,22 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         children: [
           Image.asset('assets/images/home_hero.png', fit: BoxFit.cover),
 
-          Container(color: peacockBlue.withValues(alpha: 0.88)),
+          Container(
+            color: _theme.scaffoldBackgroundColor.withValues(alpha: 0.88),
+          ),
 
           if (loading)
-            const Center(
+            Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(gold),
+                valueColor: AlwaysStoppedAnimation<Color>(_colors.primary),
               ),
             )
           else if (bookmarkedVerses.isEmpty)
             _buildEmptyState()
           else
             RefreshIndicator(
-              color: gold,
-              backgroundColor: peacockBlue,
+              color: _colors.primary,
+              backgroundColor: _colors.surface,
               onRefresh: loadBookmarks,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -156,12 +158,12 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                   _buildHeader(bookmarkedVerses.length),
                   const SizedBox(height: 18),
 
-                  const Padding(
-                    padding: EdgeInsets.only(left: 4, bottom: 10),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 4, bottom: 10),
                     child: Text(
                       'YOUR SAVED WISDOM',
                       style: TextStyle(
-                        color: warmGold,
+                        color: _theme.gitaHeading,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.4,
@@ -182,9 +184,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: peacockBlue.withValues(alpha: 0.96),
+        color: _colors.surface.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: gold.withValues(alpha: 0.65)),
+        border: Border.all(color: _colors.primary.withValues(alpha: 0.65)),
       ),
       child: Row(
         children: [
@@ -192,11 +194,11 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
             width: 58,
             height: 58,
             decoration: BoxDecoration(
-              color: gold.withValues(alpha: 0.15),
+              color: _colors.primary.withValues(alpha: 0.15),
               shape: BoxShape.circle,
-              border: Border.all(color: gold.withValues(alpha: 0.55)),
+              border: Border.all(color: _colors.primary.withValues(alpha: 0.55)),
             ),
-            child: const Icon(Icons.bookmark, size: 29, color: gold),
+            child: Icon(Icons.bookmark, size: 29, color: _colors.primary),
           ),
 
           const SizedBox(width: 16),
@@ -205,10 +207,10 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Saved Verses',
                   style: TextStyle(
-                    color: warmGold,
+                    color: _theme.gitaHeading,
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
                   ),
@@ -219,7 +221,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 Text(
                   '$count ${count == 1 ? 'verse' : 'verses'} saved for reflection',
                   style: TextStyle(
-                    color: ivory.withValues(alpha: 0.85),
+                    color: _theme.gitaBody.withValues(alpha: 0.85),
                     fontSize: 13,
                     height: 1.4,
                   ),
@@ -236,9 +238,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: peacockBlue.withValues(alpha: 0.96),
+        color: _colors.surface.withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: gold.withValues(alpha: 0.40)),
+        border: Border.all(color: _colors.primary.withValues(alpha: 0.40)),
       ),
       child: Material(
         color: Colors.transparent,
@@ -256,14 +258,14 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                   height: 46,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: gold.withValues(alpha: 0.15),
-                    border: Border.all(color: gold.withValues(alpha: 0.65)),
+                    color: _colors.primary.withValues(alpha: 0.15),
+                    border: Border.all(color: _colors.primary.withValues(alpha: 0.65)),
                   ),
                   child: Center(
                     child: Text(
                       verse.verse.toString(),
-                      style: const TextStyle(
-                        color: warmGold,
+                      style: TextStyle(
+                        color: _theme.gitaHeading,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -279,8 +281,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                     children: [
                       Text(
                         'Chapter ${verse.chapter}  •  Verse ${verse.verse}',
-                        style: const TextStyle(
-                          color: warmGold,
+                        style: TextStyle(
+                          color: _theme.gitaHeading,
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
@@ -292,8 +294,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                         verse.translation,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: ivory,
+                        style: TextStyle(
+                          color: _theme.gitaBody,
                           fontSize: 14,
                           height: 1.55,
                         ),
@@ -312,16 +314,16 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                                 vertical: 5,
                               ),
                               decoration: BoxDecoration(
-                                color: gold.withValues(alpha: 0.12),
+                                color: _colors.primary.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: gold.withValues(alpha: 0.30),
+                                  color: _colors.primary.withValues(alpha: 0.30),
                                 ),
                               ),
                               child: Text(
                                 keyword,
-                                style: const TextStyle(
-                                  color: warmGold,
+                                style: TextStyle(
+                                  color: _theme.gitaHeading,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -336,9 +338,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
 
                 const SizedBox(width: 8),
 
-                const Padding(
-                  padding: EdgeInsets.only(top: 2),
-                  child: Icon(Icons.bookmark, color: gold, size: 21),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(Icons.bookmark, color: _colors.primary, size: 21),
                 ),
               ],
             ),
@@ -356,9 +358,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(26),
           decoration: BoxDecoration(
-            color: peacockBlue.withValues(alpha: 0.96),
+            color: _colors.surface.withValues(alpha: 0.96),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: gold.withValues(alpha: 0.55)),
+            border: Border.all(color: _colors.primary.withValues(alpha: 0.55)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -368,19 +370,19 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 height: 82,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: gold.withValues(alpha: 0.13),
-                  border: Border.all(color: gold.withValues(alpha: 0.45)),
+                  color: _colors.primary.withValues(alpha: 0.13),
+                  border: Border.all(color: _colors.primary.withValues(alpha: 0.45)),
                 ),
-                child: const Icon(Icons.bookmark_border, size: 42, color: gold),
+                child: Icon(Icons.bookmark_border, size: 42, color: _colors.primary),
               ),
 
               const SizedBox(height: 22),
 
-              const Text(
+              Text(
                 'Your Saved Verses',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: warmGold,
+                  color: _theme.gitaHeading,
                   fontSize: 21,
                   fontWeight: FontWeight.bold,
                 ),
@@ -388,13 +390,13 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
 
               const SizedBox(height: 10),
 
-              const Text(
+              Text(
                 'You have not bookmarked any verses yet.\n\n'
                 'While reading the Bhagavad Gita, '
                 'tap the bookmark icon to save verses '
                 'that inspire you.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: ivory, fontSize: 14, height: 1.65),
+                style: TextStyle(color: _theme.gitaBody, fontSize: 14, height: 1.65),
               ),
 
               const SizedBox(height: 24),
@@ -406,8 +408,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 icon: const Icon(Icons.menu_book_outlined),
                 label: const Text('Read the Gita'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: gold,
-                  foregroundColor: peacockBlue,
+                  backgroundColor: _colors.primary,
+                  foregroundColor: _colors.onPrimary,
                   minimumSize: const Size(180, 48),
                   elevation: 0,
                   shape: RoundedRectangleBorder(

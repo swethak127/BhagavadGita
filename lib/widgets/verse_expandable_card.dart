@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../theme/app_theme.dart';
+
 class VerseExpandableCard extends StatefulWidget {
   final String title;
   final String content;
@@ -20,10 +22,8 @@ class VerseExpandableCard extends StatefulWidget {
 class _VerseExpandableCardState extends State<VerseExpandableCard> {
   static const String fontSizeKey = 'font_size';
 
-  static const Color peacockBlue = Color(0xFF062D35);
-  static const Color gold = Color(0xFFD9B45B);
-  static const Color warmGold = Color(0xFFFFE6A3);
-  static const Color ivory = Color(0xFFFFF8E7);
+  ThemeData get _theme => Theme.of(context);
+  ColorScheme get _colors => _theme.colorScheme;
 
   double fontSize = 18;
 
@@ -53,43 +53,43 @@ class _VerseExpandableCardState extends State<VerseExpandableCard> {
     }
 
     return Card(
-      color: peacockBlue.withValues(alpha: 0.94),
+      color: _colors.surface.withValues(alpha: 0.94),
       elevation: 3,
       shadowColor: Colors.black38,
       margin: const EdgeInsets.only(bottom: 16),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: gold.withValues(alpha: 0.42), width: 0.8),
+        side: BorderSide(color: _colors.primary.withValues(alpha: 0.42), width: 0.8),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(
-          dividerColor: gold.withValues(alpha: 0.25),
-          splashColor: gold.withValues(alpha: 0.08),
-          highlightColor: gold.withValues(alpha: 0.05),
+          dividerColor: _colors.primary.withValues(alpha: 0.25),
+          splashColor: _colors.primary.withValues(alpha: 0.08),
+          highlightColor: _colors.primary.withValues(alpha: 0.05),
         ),
         child: ExpansionTile(
           initiallyExpanded: false,
-          iconColor: gold,
-          collapsedIconColor: gold,
-          leading: Icon(widget.icon, color: gold),
+          iconColor: _colors.primary,
+          collapsedIconColor: _colors.primary,
+          leading: Icon(widget.icon, color: _colors.primary),
           title: Text(
             widget.title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: warmGold,
+              color: _theme.gitaHeading,
             ),
           ),
           childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
           children: [
-            Divider(color: gold.withValues(alpha: 0.35)),
+            Divider(color: _colors.primary.withValues(alpha: 0.35)),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
                 widget.content,
-                style: TextStyle(fontSize: fontSize, height: 1.6, color: ivory),
+                style: TextStyle(fontSize: fontSize, height: 1.6, color: _theme.gitaBody),
               ),
             ),
           ],

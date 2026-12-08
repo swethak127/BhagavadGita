@@ -63,3 +63,11 @@ class AppTheme {
     ),
   );
 }
+
+extension GitaThemeColors on ThemeData {
+  Color get gitaHeading =>
+      brightness == Brightness.dark ? AppTheme.warmGold : colorScheme.primary;
+
+  Color get gitaBody =>
+      brightness == Brightness.dark ? AppTheme.ivory : colorScheme.onSurface;
+}
