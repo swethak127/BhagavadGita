@@ -28,12 +28,14 @@ class _AIExplanationScreenState extends State<AIExplanationScreen> {
   void initState() {
     super.initState();
 
+    final language = AppStrings.read(context).language;
+    final content = widget.verse.localized(language);
     explanation = _service.explainVerse(
       sanskrit: widget.verse.sanskrit,
-      translation: widget.verse.translation,
+      translation: content.translation,
       chapter: widget.verse.chapter,
       verse: widget.verse.verse,
-      languageCode: AppStrings.read(context).language,
+      languageCode: language,
     );
   }
 

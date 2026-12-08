@@ -78,9 +78,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppStrings.read(
-                context,
-              ).verseMissing(bookmarkedVerse.chapter, bookmarkedVerse.verse),
+              AppStrings.read(context)
+                  .verseMissing(bookmarkedVerse.chapter, bookmarkedVerse.verse),
             ),
           ),
         );
@@ -243,6 +242,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
 
   Widget _buildBookmarkCard(Verse verse) {
     final strings = AppStrings.of(context);
+    final content = verse.localized(strings.language);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -301,7 +301,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       const SizedBox(height: 9),
 
                       Text(
-                        verse.translation,
+                        content.translation,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -311,13 +311,13 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                         ),
                       ),
 
-                      if (verse.keywords.isNotEmpty) ...[
+                      if (content.keywords.isNotEmpty) ...[
                         const SizedBox(height: 12),
 
                         Wrap(
                           spacing: 6,
                           runSpacing: 6,
-                          children: verse.keywords.take(3).map((keyword) {
+                          children: content.keywords.take(3).map((keyword) {
                             return Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 9,

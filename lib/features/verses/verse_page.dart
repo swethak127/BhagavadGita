@@ -17,91 +17,93 @@ class VersePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
+    final content = verse.localized(strings.language);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          VerseHeader(chapter: verse.chapter, verse: verse.verse),
+          VerseHeader(chapter: content.chapter, verse: content.verse),
 
           const SizedBox(height: 24),
 
           VerseSectionCard(
             title: '🕉 ${strings.sanskrit}',
-            content: verse.sanskrit,
+            content: content.sanskrit,
             centerText: true,
           ),
 
           VerseSectionCard(
             title: '🔤 ${strings.transliteration}',
-            content: verse.transliteration,
+            content: content.transliteration,
           ),
 
           VerseSectionCard(
             title: '📘 ${strings.translation}',
-            content: verse.translation,
+            content: content.translation,
           ),
 
           VerseSectionCard(
             title: '💡 ${strings.commentary}',
-            content: verse.commentary.isEmpty
+            content: content.commentary.isEmpty
                 ? strings.commentaryPending
-                : verse.commentary,
+                : content.commentary,
           ),
 
-          if (verse.wordMeaning != null && verse.wordMeaning!.isNotEmpty)
-            WordMeaningCard(wordMeaning: verse.wordMeaning!),
+          if (content.wordMeaning != null && content.wordMeaning!.isNotEmpty)
+            WordMeaningCard(wordMeaning: content.wordMeaning!),
 
           VerseExpandableCard(
             title: '📝 ${strings.simpleMeaning}',
-            content: verse.simpleMeaning,
+            content: content.simpleMeaning,
             icon: Icons.lightbulb_outline,
           ),
 
           VerseExpandableCard(
             title: '🌱 ${strings.lifeLesson}',
-            content: verse.lifeLesson,
+            content: content.lifeLesson,
             icon: Icons.spa_outlined,
           ),
 
           VerseExpandableCard(
             title: '🌍 ${strings.modernExample}',
-            content: verse.modernExample,
+            content: content.modernExample,
             icon: Icons.public,
           ),
 
           VerseExpandableCard(
             title: '💭 ${strings.reflection}',
-            content: verse.reflection,
+            content: content.reflection,
             icon: Icons.psychology_outlined,
           ),
 
           VerseExpandableCard(
             title: '🧘 ${strings.meditation}',
-            content: verse.meditation,
+            content: content.meditation,
             icon: Icons.self_improvement,
           ),
 
-          if (verse.keywords.isNotEmpty)
+          if (content.keywords.isNotEmpty)
             VerseExpandableCard(
               title: '🔑 ${strings.keywords}',
-              content: verse.keywords.join(' • '),
+              content: content.keywords.join(' • '),
               icon: Icons.key,
             ),
 
-          if (verse.explanation != null && verse.explanation!.trim().isNotEmpty)
+          if (content.explanation != null &&
+              content.explanation!.trim().isNotEmpty)
             VerseExpandableCard(
               title: '📖 ${strings.explanation}',
-              content: verse.explanation!,
+              content: content.explanation!,
               icon: Icons.menu_book_outlined,
             ),
 
-          if (verse.story.trim().isNotEmpty) ...[
+          if (content.story.trim().isNotEmpty) ...[
             const SizedBox(height: 4),
             VerseStoryCard(
-              title: verse.storyTitle,
-              story: verse.story,
-              lesson: verse.storyLesson,
+              title: content.storyTitle,
+              story: content.story,
+              lesson: content.storyLesson,
             ),
           ],
         ],
