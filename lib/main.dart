@@ -1,122 +1,171 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'firebase_options.dart';
+import 'theme/app_theme.dart';
+import 'theme/theme_provider.dart';
+import 'theme/language_provider.dart';
+import 'features/home/home_screen.dart';
+import 'services/notification_service.dart';
+
+/// Handles FCM messages received while the app is in the background.
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  debugPrint('Background FCM message received: ${message.messageId}');
+  debugPrint('Background message data: ${message.data}');
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+  final isMobilePlatform =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  if (isMobilePlatform) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
     );
+
+    // Register the background message handler.
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+    // Initialise Firebase Cloud Messaging.
+    try {
+      await initializeFirebaseMessaging();
+    } catch (error) {
+      debugPrint('FCM initialization error: $error');
+    }
+
+    // Initialise existing local notifications.
+    try {
+      await NotificationService.initialize();
+
+      final prefs = await SharedPreferences.getInstance();
+
+      final notificationsEnabled = prefs.getBool('daily_notifications') ?? true;
+
+      final savedTime = prefs.getString('daily_notification_time') ?? '08:00';
+
+      if (notificationsEnabled) {
+        final timeParts = savedTime.split(':');
+
+        if (timeParts.length == 2) {
+          final hour = int.tryParse(timeParts[0]);
+          final minute = int.tryParse(timeParts[1]);
+
+          if (hour != null &&
+              minute != null &&
+              hour >= 0 &&
+              hour <= 23 &&
+              minute >= 0 &&
+              minute <= 59) {
+            await NotificationService.scheduleDailyNotification(
+              hour: hour,
+              minute: minute,
+            );
+          }
+        }
+      }
+    } catch (error) {
+      debugPrint('Notification startup error: $error');
+    }
+  }
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => LanguageProvider()),
+      ],
+      child: const GitaApp(),
+    ),
+  );
+}
+
+/// Requests permission, retrieves the FCM token and registers message listeners.
+Future<void> initializeFirebaseMessaging() async {
+  final messaging = FirebaseMessaging.instance;
+
+  final settings = await messaging.requestPermission(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+
+  debugPrint('FCM notification permission: ${settings.authorizationStatus}');
+
+  // Allow notification presentation while the app is in the foreground.
+  await messaging.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+
+  // Retrieve this device's FCM token.
+  final token = await messaging.getToken();
+
+  if (token != null) {
+    debugPrint('======================================');
+    debugPrint('FCM DEVICE TOKEN:');
+    debugPrint(token);
+    debugPrint('======================================');
+  } else {
+    debugPrint('FCM token is not available yet.');
+  }
+
+  // Listen for token changes.
+  FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+    debugPrint('FCM token refreshed: $newToken');
+  });
+
+  // Handle messages received while the app is open.
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    debugPrint('Foreground FCM message received.');
+
+    debugPrint('Title: ${message.notification?.title}');
+    debugPrint('Body: ${message.notification?.body}');
+    debugPrint('Data: ${message.data}');
+  });
+
+  // Handle a notification tapped while the app was in the background.
+  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    debugPrint('FCM notification opened from background.');
+    debugPrint('Message data: ${message.data}');
+  });
+
+  // Handle a notification tapped when the app was terminated.
+  final initialMessage = await messaging.getInitialMessage();
+
+  if (initialMessage != null) {
+    debugPrint('App opened from terminated state by FCM notification.');
+    debugPrint('Message data: ${initialMessage.data}');
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+class GitaApp extends StatelessWidget {
+  const GitaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+    final theme = context.watch<ThemeProvider>();
+    final languageProvider = context.watch<LanguageProvider>();
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Bhagavad Gita',
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: theme.darkMode ? ThemeMode.dark : ThemeMode.light,
+      locale: Locale(languageProvider.languageCode),
+      home: const HomeScreen(),
     );
   }
 }

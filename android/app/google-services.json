@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1031552986505",
+    "project_id": "bhagavad-gita-4a579",
+    "storage_bucket": "bhagavad-gita-4a579.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1031552986505:android:c20e5d1b57c0c36ec24558",
+        "android_client_info": {
+          "package_name": "com.example.gita_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDoSgpTX4O0jST94L8P-uXs64vH-BUXsNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "number": 1,
+    "name": "Arjuna Vishada Yoga",
+    "sanskrit_name": "अर्जुनविषादयोग",
+    "verses_count": 47
+  },
+  {
+    "number": 2,
+    "name": "Sankhya Yoga",
+    "sanskrit_name": "सांख्ययोग",
+    "verses_count": 72
+  },
+    {
+        "number": 3,
+        "name": "Karma Yoga",
+        "sanskrit_name": "कर्मयोग",
+        "verses_count": 43
+    },
+    {
+        "number": 4,
+        "name": "Jnana Yoga",
+        "sanskrit_name": "ज्ञानयोग",
+        "verses_count": 42
+    },
+    {
+        "number": 5,
+        "name": "Karma Vairagya Yoga",
+        "sanskrit_name": "कर्मवैराग्ययोग",
+        "verses_count": 29
+    },
+    {
+        "number": 6,
+        "name": "Abhyasa Yoga",
+        "sanskrit_name": "अभ्यासयोग",
+        "verses_count": 47
+    },
+    {
+        "number": 7,
+        "name": "Paramahamsa Vijnana Yoga",
+        "sanskrit_name": "परमहंसविज्ञानयोग",
+        "verses_count": 30
+    },
+    {
+        "number": 8,
+        "name": "Aksara Brahma Yoga",
+        "sanskrit_name": "अक्षरब्रह्मयोग",
+        "verses_count": 28
+    },
+    {
+        "number": 9,
+        "name": "Raja Vidya Raja Guhya Yoga",
+        "sanskrit_name": "राजविद्याराजगुह्ययोग",
+        "verses_count": 34
+    },
+    {
+        "number": 10,
+        "name": "Vibhuti Yoga",
+        "sanskrit_name": "विभूतियोग",
+        "verses_count": 42
+    },
+    {
+        "number": 11,
+        "name": "Visvarupa Darsana Yoga",
+        "sanskrit_name": "विश्वरूपदर्शनयोग",
+        "verses_count": 55
+    },
+    {
+        "number": 12,
+        "name": "Bhakti Yoga",
+        "sanskrit_name": "भक्तियोग",
+        "verses_count": 20
+    },
+    {
+        "number": 13,
+        "name": "Ksetra Ksetrajna Vibhaga Yoga",
+        "sanskrit_name": "क्षेत्रक्षेत्रज्ञविभागयोग",
+        "verses_count": 34
+    },
+    {
+        "number": 14,
+        "name": "Gunatraya Vibhaga Yoga",
+        "sanskrit_name": "गुणत्रयविभागयोग",
+        "verses_count": 27
+    },
+    {
+        "number": 15,
+        "name": "Purushottama Yoga",
+        "sanskrit_name": "पुरुषोत्तमयोग",
+        "verses_count": 20
+    },
+    {
+        "number": 16,
+        "name": "Daivasura Sampad Vibhaga Yoga",
+        "sanskrit_name": "दैवासुरसम्पद्विभागयोग",
+        "verses_count": 24
+    },
+    {
+        "number": 17,
+        "name": "Sraddhatraya Vibhaga Yoga",
+        "sanskrit_name": "श्रद्धात्रयविभागयोग",
+        "verses_count": 28
+    },
+    {
+        "number": 18,
+        "name": "Moksha Sannyasa Yoga",
+        "sanskrit_name": "मोक्षसंन्यासयोग",
+        "verses_count": 78
+    }
+]
