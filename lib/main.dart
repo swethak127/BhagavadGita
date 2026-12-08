@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +12,8 @@ import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
 import 'theme/language_provider.dart';
 import 'features/home/home_screen.dart';
+import 'features/verses/verse_detail_screen.dart';
+import 'services/daily_verse_service.dart';
 import 'services/notification_service.dart';
 
 /// Handles FCM messages received while the app is in the background.
@@ -23,6 +27,35 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  final navigatorKey = GlobalKey<NavigatorState>();
+  var openDailyVerseAfterLaunch = false;
+  var dailyVerseRouteActive = false;
+
+  Future<void> openDailyVerse() async {
+    final navigator = navigatorKey.currentState;
+    if (navigator == null) {
+      openDailyVerseAfterLaunch = true;
+      return;
+    }
+    if (dailyVerseRouteActive) return;
+
+    dailyVerseRouteActive = true;
+    try {
+      final verse = await DailyVerseService().getDailyVerse();
+      if (!navigator.mounted) return;
+
+      await navigator.push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => VerseDetailScreen(verses: [verse], initialIndex: 0),
+        ),
+      );
+    } catch (error) {
+      debugPrint('Could not open the daily verse from a reminder: $error');
+    } finally {
+      dailyVerseRouteActive = false;
+    }
+  }
 
   final isMobilePlatform =
       !kIsWeb &&
@@ -46,8 +79,18 @@ Future<void> main() async {
 
     // Initialise existing local notifications.
     try {
-      await NotificationService.initialize();
+      await NotificationService.initialize(
+        onDailyReminderTap: () => unawaited(openDailyVerse()),
+      );
 
+      if (await NotificationService.wasLaunchedByDailyReminder()) {
+        openDailyVerseAfterLaunch = true;
+      }
+    } catch (error) {
+      debugPrint('Notification initialization error: $error');
+    }
+
+    try {
       final prefs = await SharedPreferences.getInstance();
 
       final notificationsEnabled = prefs.getBool('daily_notifications') ?? true;
@@ -85,9 +128,15 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LanguageProvider()),
       ],
-      child: const GitaApp(),
+      child: GitaApp(navigatorKey: navigatorKey),
     ),
   );
+
+  if (openDailyVerseAfterLaunch) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(openDailyVerse());
+    });
+  }
 }
 
 /// Requests permission, retrieves the FCM token and registers message listeners.
@@ -151,7 +200,9 @@ Future<void> initializeFirebaseMessaging() async {
 }
 
 class GitaApp extends StatelessWidget {
-  const GitaApp({super.key});
+  const GitaApp({super.key, this.navigatorKey});
+
+  final GlobalKey<NavigatorState>? navigatorKey;
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +210,7 @@ class GitaApp extends StatelessWidget {
     final languageProvider = context.watch<LanguageProvider>();
 
     return MaterialApp(
+      navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
       title: 'Bhagavad Gita',
       theme: AppTheme.lightTheme,

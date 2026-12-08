@@ -8,9 +8,16 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
 
+  static const _dailyReminderId = 1001;
   static bool _initialized = false;
 
-  static Future<void> initialize() async {
+  static Future<bool> wasLaunchedByDailyReminder() async {
+    final details = await _notifications.getNotificationAppLaunchDetails();
+    return details?.didNotificationLaunchApp == true &&
+        details?.notificationResponse?.id == _dailyReminderId;
+  }
+
+  static Future<void> initialize({VoidCallback? onDailyReminderTap}) async {
     if (kIsWeb || _initialized) return;
 
     tz.initializeTimeZones();
@@ -36,7 +43,14 @@ class NotificationService {
         macOS: darwinSettings,
       );
 
-      await _notifications.initialize(settings);
+      await _notifications.initialize(
+        settings,
+        onDidReceiveNotificationResponse: (response) {
+          if (response.id == _dailyReminderId) {
+            onDailyReminderTap?.call();
+          }
+        },
+      );
 
       _initialized = true;
 
@@ -91,10 +105,10 @@ class NotificationService {
         throw ArgumentError('Invalid notification time.');
       }
 
-      await _notifications.cancel(1001);
+      await _notifications.cancel(_dailyReminderId);
 
       await _notifications.zonedSchedule(
-        1001,
+        _dailyReminderId,
         'Bhagavad Gita',
         'Take a moment to read today’s verse.',
         _nextInstanceOfTime(hour, minute),
@@ -124,7 +138,7 @@ class NotificationService {
     if (kIsWeb) return;
 
     try {
-      await _notifications.cancel(1001);
+      await _notifications.cancel(_dailyReminderId);
     } catch (error) {
       debugPrint('Could not cancel notification: $error');
       rethrow;
