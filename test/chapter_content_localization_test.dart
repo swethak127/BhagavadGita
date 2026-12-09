@@ -7,7 +7,7 @@ void main() {
 
   const languages = ['te', 'hi', 'sa'];
 
-  for (final (chapter, count) in [(1, 47), (3, 43)]) {
+  for (final (chapter, count) in [(1, 47), (3, 43), (4, 42)]) {
     test('localizes every reading field in Chapter $chapter', () async {
       final verses = await GitaRepository().getVersesByChapter(chapter);
       expect(
@@ -39,8 +39,16 @@ void main() {
             'modernExample',
             'reflection',
             'meditation',
-            if (chapter == 3) ...['storyTitle', 'story', 'storyLesson'],
+            'storyTitle',
+            'story',
+            'storyLesson',
+            'explanation',
           ]) {
+            final baseText = original[field];
+            if (baseText is! String || baseText.trim().isEmpty) {
+              expect(content[field], baseText, reason: '$reference $field');
+              continue;
+            }
             expect(
               content[field],
               matches(script),
