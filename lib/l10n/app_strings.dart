@@ -735,7 +735,7 @@ class AppStrings {
       _localized('Explanation', 'వివరణ', 'व्याख्या', 'व्याख्या');
 
   String get wordMeaning =>
-      _localized('Word Meaning', 'పదార్థం', 'शब्दार्थ', 'शब्दार्थः');
+      _localized('Word Meaning', 'పదాల అర్థాలు', 'शब्दार्थ', 'शब्दार्थः');
 
   String get shortStory =>
       _localized('A Short Story', 'ఒక చిన్న కథ', 'एक छोटी कहानी', 'लघुकथा');
