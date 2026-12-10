@@ -2,8 +2,8 @@
   {
     "chapter": 1,
     "verse": 1,
-    "sanskrit": "धृतराष्ट्र उवाच...\nधर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय।।1.1।।",
-    "transliteration": "dhṛtarāṣṭra uvāca...\ndharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya",
+    "sanskrit": "धृतराष्ट्र उवाच।\nधर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥१.१॥",
+    "transliteration": "dhṛtarāṣṭra uvāca\ndharmakṣetre kurukṣetre samavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya",
     "translation": "Dhritarashtra said: O Sanjaya, after my sons and the sons of Pandu assembled on the sacred field of Kurukshetra, eager for battle, what did they do?",
     "wordMeaning": {
         "धर्मक्षेत्रे": "On the sacred field",
@@ -112,8 +112,8 @@
     {
         "chapter": 1,
         "verse": 2,
-        "sanskrit": "सञ्जय उवाच\n\nदृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा।\n\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत्।।1.2।।",
-        "transliteration": "sañjaya uvācha\ndṛiṣhṭvā tu pāṇḍavānīkaṁ vyūḍhaṁ duryodhanastadā\nāchāryamupasaṅgamya rājā vachanamabravīt",
+        "sanskrit": "सञ्जय उवाच।\nदृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा।\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत् ॥१.२॥",
+        "transliteration": "sañjaya uvāca\ndṛṣṭvā tu pāṇḍavānīkaṃ vyūḍhaṃ duryodhanastadā\nācāryamupasaṅgamya rājā vacanamabravīt",
         "translation": "Sañjaya said: O King, after looking over the army arranged in military formation by the sons of Pāṇḍu, King Duryodhana went to his teacher and spoke the following words.",
         "wordMeaning": {
             "Sañjaya": "The charioteer and narrator blessed with divine vision",
@@ -238,8 +238,8 @@
     {
         "chapter": 1,
         "verse": 3,
-        "sanskrit": "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम्।\n\nव्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता।।1.3।।",
-        "transliteration": "paśhyaitāṁ pāṇḍu-putrāṇām āchārya mahatīṁ chamūm\nvyūḍhāṁ drupada-putreṇa tava śhiṣhyeṇa dhīmatā",
+        "sanskrit": "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम्।\nव्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता ॥१.३॥",
+        "transliteration": "paśyaitāṃ pāṇḍuputrāṇāmācārya mahatīṃ camūm\nvyūḍhāṃ drupadaputreṇa tava śiṣyeṇa dhīmatā",
         "translation": "Behold, O Teacher, this mighty army of the sons of Pandu, skillfully arranged for battle by the wise son of Drupada, your own disciple.",
         "wordMeaning": {
             "paśhya": "Behold; look",
@@ -368,8 +368,8 @@
     {
         "chapter": 1,
         "verse": 4,
-        "sanskrit": "अत्र शूरा महेष्वासा भीमार्जुनसमा युधि।\n\nयुयुधानो विराटश्च द्रुपदश्च महारथः।।1.4।।",
-        "transliteration": "atra śhūrā maheṣhvāsā bhīmārjuna-samā yudhi\nyuyudhāno virāṭaśhcha drupadaśhcha mahā-rathaḥ",
+        "sanskrit": "अत्र शूरा महेष्वासा भीमार्जुनसमा युधि।\nयुयुधानो विराटश्च द्रुपदश्च महारथः ॥१.४॥",
+        "transliteration": "atra śūrā maheṣvāsā bhīmārjunasamā yudhi\nyuyudhāno virāṭaśca drupadaśca mahārathaḥ",
         "translation": "In this army are many heroic and mighty archers, equal in battle to Bhima and Arjuna, including Yuyudhana, Virata, and the great warrior Drupada.",
         "wordMeaning": {
             "atra": "Here; in this army",
@@ -490,8 +490,8 @@
     {
         "chapter": 1,
         "verse": 5,
-        "sanskrit": "धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान्।\n\nपुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः।।1.5।।",
-        "transliteration": "dhṛiṣhṭaketuśhchekitānaḥ kāśhirājaśhcha vīryavān\npurujit kuntibhojaśhcha śhaibyaśhcha nara-puṅgavaḥ",
+        "sanskrit": "धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान्।\nपुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः ॥१.५॥",
+        "transliteration": "dhṛṣṭaketuścekitānaḥ kāśirājaśca vīryavān\npurujitkuntibhojaśca śaibyaśca narapuṅgavaḥ",
         "translation": "There are also the valiant Dhrishtaketu, Chekitana, the mighty King of Kashi, Purujit, Kuntibhoja, and the noble King Shaibya.",
         "wordMeaning": {
             "dhṛiṣhṭaketuḥ": "King Dhrishtaketu",
@@ -608,8 +608,8 @@
     {
         "chapter": 1,
         "verse": 6,
-        "sanskrit": "युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान्।\n\nसौभद्रो द्रौपदेयाश्च सर्व एव महारथाः।।1.6।।",
-        "transliteration": "yudhāmanyuśhcha vikrānta uttamaujāśhcha vīryavān\nsaubhadro draupadeyāśhcha sarva eva mahā-rathāḥ",
+        "sanskrit": "युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान्।\nसौभद्रो द्रौपदेयाश्च सर्व एव महारथाः ॥१.६॥",
+        "transliteration": "yudhāmanyuśca vikrānta uttamaujāśca vīryavān\nsaubhadro draupadeyāśca sarva eva mahārathāḥ",
         "translation": "There are also the brave Yudhamanyu, the valiant Uttamauja, Abhimanyu, the son of Subhadra, and the sons of Draupadi—all mighty warriors.",
         "wordMeaning": {
             "yudhāmanyuḥ": "Yudhamanyu",
@@ -722,8 +722,8 @@
     {
         "chapter": 1,
         "verse": 7,
-        "sanskrit": "अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम।\n\nनायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते।।1.7।।",
-        "transliteration": "asmākaṁ tu viśhiṣhṭā ye tānnibodha dwijottama\nnāyakā mama sainyasya sañjñārthaṁ tānbravīmi te",
+        "sanskrit": "अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम।\nनायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते ॥१.७॥",
+        "transliteration": "asmākaṃ tu viśiṣṭā ye tānnibodha dvijottama\nnāyakā mama sainyasya saṃjñārthaṃ tānbravīmi te",
         "translation": "Now, O best of the twice-born, please hear about the distinguished leaders of our own army. I shall name them for you.",
         "wordMeaning": {
             "asmākam": "Our",
@@ -844,8 +844,8 @@
     {
         "chapter": 1,
         "verse": 8,
-        "sanskrit": "भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः।\n\nअश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च।।1.8।।",
-        "transliteration": "bhavānbhīṣhmaśhcha karṇaśhcha kṛipaśhcha samitiñjayaḥ\naśhvatthāmā vikarṇaśhcha saumadattis tathaiva cha",
+        "sanskrit": "भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः।\nअश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च ॥१.८॥",
+        "transliteration": "bhavānbhīṣmaśca karṇaśca kṛpaśca samitiñjayaḥ\naśvatthāmā vikarṇaśca saumadattistathaiva ca",
         "translation": "You, Bhishma, Karna, Kripa, the ever-victorious in battle, Ashwatthama, Vikarna, and Bhurishrava, the son of Somadatta, are among our foremost warriors.",
         "wordMeaning": {
             "bhavān": "You",
@@ -962,8 +962,8 @@
     {
         "chapter": 1,
         "verse": 9,
-        "sanskrit": "अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः।\n\nनानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः।।1.9।।",
-        "transliteration": "anye cha bahavaḥ śhūrā madarthe tyaktajīvitāḥ\nnānā-śhastra-praharaṇāḥ sarve yuddha-viśhāradāḥ",
+        "sanskrit": "अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः।\nनानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः ॥१.९॥",
+        "transliteration": "anye ca bahavaḥ śūrā madarthe tyaktajīvitāḥ\nnānāśastrapraharaṇāḥ sarve yuddhaviśāradāḥ",
         "translation": "There are many other brave warriors prepared to give up their lives for my cause. They are armed with many kinds of weapons and are all skilled in warfare.",
         "wordMeaning": {
             "anye": "Others",
@@ -1080,8 +1080,8 @@
     {
         "chapter": 1,
         "verse": 10,
-        "sanskrit": "अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम्।\n\nपर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम्।।1.10।।",
-        "transliteration": "aparyāptaṁ tadasmākaṁ balaṁ bhīṣhmābhirakṣhitam\nparyāptaṁ tvidameteṣhāṁ balaṁ bhīmābhirakṣhitam",
+        "sanskrit": "अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम्।\nपर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम् ॥१.१०॥",
+        "transliteration": "aparyāptaṃ tadasmākaṃ balaṃ bhīṣmābhirakṣitam\nparyāptaṃ tvidameteṣāṃ balaṃ bhīmābhirakṣitam",
         "translation": "Our strength, protected by Bhishma, appears boundless, whereas the strength of the Pandavas, protected by Bhima, appears limited.",
         "wordMeaning": {
             "aparyāptam": "Boundless; immeasurable",
@@ -1194,8 +1194,8 @@
     {
         "chapter": 1,
         "verse": 11,
-        "sanskrit": "अयनेषु च सर्वेषु यथाभागमवस्थिताः।\n\nभीष्ममेवाभिरक्षन्तु भवन्तः सर्व एव हि।।1.11।।",
-        "transliteration": "ayaneṣhu cha sarveṣhu yathā-bhāgamavasthitāḥ\nbhīṣhmamevābhirakṣhantu bhavantaḥ sarva eva hi",
+        "sanskrit": "अयनेषु च सर्वेषु यथाभागमवस्थिताः।\nभीष्ममेवाभिरक्षन्तु भवन्तः सर्व एव हि ॥१.११॥",
+        "transliteration": "ayaneṣu ca sarveṣu yathābhāgamavasthitāḥ\nbhīṣmamevābhirakṣantu bhavantaḥ sarva eva hi",
         "translation": "Therefore, all of you, positioned at your respective places in the battle formation, should give full protection to Bhishma.",
         "wordMeaning": {
             "ayaneṣhu": "At the strategic positions",
@@ -1312,8 +1312,8 @@
     {
         "chapter": 1,
         "verse": 12,
-        "sanskrit": "तस्य संजनयन्हर्षं कुरुवृद्धः पितामहः।\n\nसिंहनादं विनद्योच्चैः शङ्खं दध्मौ प्रतापवान्।।1.12।।",
-        "transliteration": "tasya sañjanayan harṣhaṁ kuru-vṛiddhaḥ pitāmahaḥ\nsiṁha-nādaṁ vinadyochchaiḥ śhaṅkhaṁ dadhmau pratāpavān",
+        "sanskrit": "तस्य संजनयन्हर्षं कुरुवृद्धः पितामहः।\nसिंहनादं विनद्योच्चैः शङ्खं दध्मौ प्रतापवान् ॥१.१२॥",
+        "transliteration": "tasya saṃjanayanharṣaṃ kuruvṛddhaḥ pitāmahaḥ\nsiṃhanādaṃ vinadyoccaiḥ śaṅkhaṃ dadhmau pratāpavān",
         "translation": "To encourage Duryodhana, the mighty grandsire Bhishma, the eldest of the Kuru dynasty, let out a lion-like roar and blew his conch loudly.",
         "wordMeaning": {
             "tasya": "For him",
@@ -1442,8 +1442,8 @@
     {
         "chapter": 1,
         "verse": 13,
-        "sanskrit": "ततः शङ्खाश्च भेर्यश्च पणवानकगोमुखाः।\n\nसहसैवाभ्यहन्यन्त स शब्दस्तुमुलोऽभवत्।।1.13।।",
-        "transliteration": "tataḥ śhaṅkhāśhcha bheryaśhcha paṇavānaka-gomukhāḥ\nsahasaivābhyahanyanta sa śhabdastumulo ’bhavat",
+        "sanskrit": "ततः शङ्खाश्च भेर्यश्च पणवानकगोमुखाः।\nसहसैवाभ्यहन्यन्त स शब्दस्तुमुलोऽभवत् ॥१.१३॥",
+        "transliteration": "tataḥ śaṅkhāśca bheryaśca paṇavānakagomukhāḥ\nsahasaivābhyahanyanta sa śabdastumulo'bhavat",
         "translation": "Then conches, drums, kettledrums, trumpets, and horns were sounded all at once, creating a tremendous roar.",
         "wordMeaning": {
             "tataḥ": "Then",
@@ -1572,8 +1572,8 @@
     {
         "chapter": 1,
         "verse": 14,
-        "sanskrit": "ततः श्वेतैर्हयैर्युक्ते महति स्यन्दने स्थितौ।\n\nमाधवः पाण्डवश्चैव दिव्यौ शङ्खौ प्रदध्मतुः।।1.14।।",
-        "transliteration": "tataḥ śhvetairhayairyukte mahati syandane sthitau\nmādhavaḥ pāṇḍavaśhchaiva divyau śhaṅkhau pradadhmatuḥ",
+        "sanskrit": "ततः श्वेतैर्हयैर्युक्ते महति स्यन्दने स्थितौ।\nमाधवः पाण्डवश्चैव दिव्यौ शङ्खौ प्रदध्मतुः ॥१.१४॥",
+        "transliteration": "tataḥ śvetairhayairyukte mahati syandane sthitau\nmādhavaḥ pāṇḍavaścaiva divyau śaṅkhau pradadhmatuḥ",
         "translation": "Then, seated in their magnificent chariot drawn by white horses, Krishna (Madhava) and Arjuna (the son of Pandu) sounded their divine conches.",
         "wordMeaning": {
             "tataḥ": "Then",
@@ -1706,8 +1706,8 @@
     {
         "chapter": 1,
         "verse": 15,
-        "sanskrit": "पाञ्चजन्यं हृषीकेशो देवदत्तं धनंजयः।\n\nपौण्ड्रं दध्मौ महाशङ्खं भीमकर्मा वृकोदरः।।1.15।।",
-        "transliteration": "pāñchajanyaṁ hṛiṣhīkeśho devadattaṁ dhanañjayaḥ\npauṇḍraṁ dadhmau mahā-śhaṅkhaṁ bhīma-karmā vṛikodaraḥ",
+        "sanskrit": "पाञ्चजन्यं हृषीकेशो देवदत्तं धनंजयः।\nपौण्ड्रं दध्मौ महाशङ्खं भीमकर्मा वृकोदरः ॥१.१५॥",
+        "transliteration": "pāñcajanyaṃ hṛṣīkeśo devadattaṃ dhanaṃjayaḥ\npauṇḍraṃ dadhmau mahāśaṅkhaṃ bhīmakarmā vṛkodaraḥ",
         "translation": "Krishna blew His conch Panchajanya, Arjuna sounded Devadatta, and mighty Bhima, known for his tremendous deeds, blew the great conch Paundra.",
         "wordMeaning": {
             "Pāñchajanyam": "Krishna's conch",
@@ -1828,8 +1828,8 @@
     {
         "chapter": 1,
         "verse": 16,
-        "sanskrit": "अनन्तविजयं राजा कुन्तीपुत्रो युधिष्ठिरः।\n\nनकुलः सहदेवश्च सुघोषमणिपुष्पकौ।।1.16।।",
-        "transliteration": "anantavijayaṁ rājā kuntī-putro yudhiṣhṭhiraḥ\nnakulaḥ sahadevaśhcha sughoṣha-maṇipuṣhpakau",
+        "sanskrit": "अनन्तविजयं राजा कुन्तीपुत्रो युधिष्ठिरः।\nनकुलः सहदेवश्च सुघोषमणिपुष्पकौ ॥१.१६॥",
+        "transliteration": "anantavijayaṃ rājā kuntīputro yudhiṣṭhiraḥ\nnakulaḥ sahadevaśca sughoṣamaṇipuṣpakau",
         "translation": "King Yudhishthira, the son of Kunti, sounded his conch Anantavijaya, while Nakula and Sahadeva blew their conches Sughosha and Manipushpaka.",
         "wordMeaning": {
             "Anantavijayam": "The conch named Anantavijaya",
@@ -1946,8 +1946,8 @@
     {
         "chapter": 1,
         "verse": 17,
-        "sanskrit": "काश्यश्च परमेष्वासः शिखण्डी च महारथः।\n\nधृष्टद्युम्नो विराटश्च सात्यकिश्चापराजितः।।1.17।।",
-        "transliteration": "kāśhyaśhcha parameṣhvāsaḥ śhikhaṇḍī cha mahā-rathaḥ\ndhṛiṣhṭadyumno virāṭaśhcha sātyakiśh chāparājitaḥ",
+        "sanskrit": "काश्यश्च परमेष्वासः शिखण्डी च महारथः।\nधृष्टद्युम्नो विराटश्च सात्यकिश्चापराजितः ॥१.१७॥",
+        "transliteration": "kāśyaśca parameṣvāsaḥ śikhaṇḍī ca mahārathaḥ\ndhṛṣṭadyumno virāṭaśca sātyakiścāparājitaḥ",
         "translation": "The expert archer, the King of Kashi, the mighty warrior Shikhandi, Dhrishtadyumna, King Virata, and the undefeated Satyaki also sounded their conches.",
         "wordMeaning": {
             "kāśhyaḥ": "The King of Kashi",
@@ -2064,8 +2064,8 @@
     {
         "chapter": 1,
         "verse": 18,
-        "sanskrit": "द्रुपदो द्रौपदेयाश्च सर्वशः पृथिवीपते।\n\nसौभद्रश्च महाबाहुः शङ्खान्दध्मुः पृथक्पृथक्।।1.18।।",
-        "transliteration": "drupado draupadeyāśhcha sarvaśhaḥ pṛithivī-pate\nsaubhadraśhcha mahā-bāhuḥ śhaṅkhāndadhmuḥ pṛithak pṛithak",
+        "sanskrit": "द्रुपदो द्रौपदेयाश्च सर्वशः पृथिवीपते।\nसौभद्रश्च महाबाहुः शङ्खान्दध्मुः पृथक्पृथक् ॥१.१८॥",
+        "transliteration": "drupado draupadeyāśca sarvaśaḥ pṛthivīpate\nsaubhadraśca mahābāhuḥ śaṅkhāndadhmuḥ pṛthakpṛthak",
         "translation": "O King, Drupada, the sons of Draupadi, and the mighty-armed Abhimanyu each blew their own conches.",
         "wordMeaning": {
             "drupadaḥ": "King Drupada",
@@ -2186,8 +2186,8 @@
     {
             "chapter": 1,
         "verse": 19,
-        "sanskrit": "स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत्।\n\nनभश्च पृथिवीं चैव तुमुलो व्यनुनादयन्।।1.19।।",
-        "transliteration": "sa ghoṣho dhārtarāṣhṭrāṇāṁ hṛidayāni vyadārayat\nnabhaśhcha pṛithivīṁ chaiva tumulo vyanunādayan",
+        "sanskrit": "स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत्।\nनभश्च पृथिवीं चैव तुमुलो व्यनुनादयन् ॥१.१९॥",
+        "transliteration": "sa ghoṣo dhārtarāṣṭrāṇāṃ hṛdayāni vyadārayat\nnabhaśca pṛthivīṃ caiva tumulo vyanunādayan",
         "translation": "That tremendous sound echoed through the sky and the earth, striking fear into the hearts of the sons of Dhritarashtra.",
         "wordMeaning": {
             "saḥ": "That",
@@ -2308,8 +2308,8 @@
     {
         "chapter": 1,
         "verse": 20,
-        "sanskrit": "अथ व्यवस्थितान् दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः।\n\nप्रवृत्ते शस्त्रसंपाते धनुरुद्यम्य पाण्डवः।।1.20।।",
-        "transliteration": "atha vyavasthitān dṛiṣhṭvā dhārtarāṣhṭrān kapi-dhwajaḥ\npravṛitte śhastra-sampāte dhanurudyamya pāṇḍavaḥ",
+        "sanskrit": "अथ व्यवस्थितान् दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः।\nप्रवृत्ते शस्त्रसंपाते धनुरुद्यम्य पाण्डवः ॥१.२०॥",
+        "transliteration": "atha vyavasthitān dṛṣṭvā dhārtarāṣṭrānkapidhvajaḥ\npravṛtte śastrasaṃpāte dhanurudyamya pāṇḍavaḥ",
         "translation": "Then Arjuna, whose chariot bore the banner of Hanuman, looked upon the sons of Dhritarashtra standing ready for battle. As the fighting was about to begin, he lifted his bow.",
         "wordMeaning": {
             "atha": "Then",
@@ -2438,8 +2438,8 @@
     {
         "chapter": 1,
         "verse": 21,
-        "sanskrit": "अर्जुन उवाच\n\nहृषीकेशं तदा वाक्यमिदमाह महीपते।\n\nसेनयोरुभयोर्मध्ये रथं स्थापय मेऽच्युत।।1.21।।",
-        "transliteration": "arjuna uvācha\nhṛiṣhīkeśhaṁ tadā vākyam idam āha mahī-pate\nsenayor ubhayor madhye rathaṁ sthāpaya me 'chyuta",
+        "sanskrit": "अर्जुन उवाच।\nहृषीकेशं तदा वाक्यमिदमाह महीपते।\nसेनयोरुभयोर्मध्ये रथं स्थापय मेऽच्युत ॥१.२१॥",
+        "transliteration": "arjuna uvāca\nhṛṣīkeśaṃ tadā vākyamidamāha mahīpate\nsenayorubhayormadhye rathaṃ sthāpaya me'cyuta",
         "translation": "Arjuna said, 'O Achyuta (Krishna), please place my chariot between the two armies.'",
         "wordMeaning": {
             "arjuna uvācha": "Arjuna said",
@@ -2584,8 +2584,8 @@
     {
         "chapter": 1,
         "verse": 22,
-        "sanskrit": "यावदेतान्निरीक्षेऽहं योद्धुकामानवस्थितान्।\n\nकैर्मया सह योद्धव्यमस्मिन्रणसमुद्यमे।।1.22।।",
-        "transliteration": "yāvad etān nirīkṣhe 'haṁ yoddhu-kāmān avasthitān\nkair mayā saha yoddhavyam asmin raṇa-samudyame",
+        "sanskrit": "यावदेतान्निरीक्षेऽहं योद्धुकामानवस्थितान्।\nकैर्मया सह योद्धव्यमस्मिन्रणसमुद्यमे ॥१.२२॥",
+        "transliteration": "yāvadetānnirīkṣe'haṃ yoddhukāmānavasthitān\nkairmayā saha yoddhavyamasminraṇasamudyame",
         "translation": "I wish to see those who stand here eager to fight and with whom I must engage in this great battle.",
         "wordMeaning": {
             "yāvat": "Until; so that",
@@ -2722,8 +2722,8 @@
     {
         "chapter": 1,
         "verse": 23,
-        "sanskrit": "योत्स्यमानानवेक्षेऽहं य एतेऽत्र समागताः।\n\nधार्तराष्ट्रस्य दुर्बुद्धेर्युद्धे प्रियचिकीर्षवः।।1.23।।",
-        "transliteration": "yotsyamānān avekṣhe 'haṁ ya ete 'tra samāgatāḥ\ndhārtarāṣhṭrasya durbuddher yuddhe priya-chikīrṣhavaḥ",
+        "sanskrit": "योत्स्यमानानवेक्षेऽहं य एतेऽत्र समागताः।\nधार्तराष्ट्रस्य दुर्बुद्धेर्युद्धे प्रियचिकीर्षवः ॥१.२३॥",
+        "transliteration": "yotsyamānānavekṣe'haṃ ya ete'tra samāgatāḥ\ndhārtarāṣṭrasya durbuddheryuddhe priyacikīrṣavaḥ",
         "translation": "I wish to see those who have assembled here to fight in support of the misguided son of Dhritarashtra.",
         "wordMeaning": {
              "yotsyamānān": "Those preparing to fight",
@@ -2856,8 +2856,8 @@
     {
         "chapter": 1,
         "verse": 24,
-        "sanskrit": "संजय उवाच\n\nएवमुक्तो हृषीकेशो गुडाकेशेन भारत।\n\nसेनयोरुभयोर्मध्ये स्थापयित्वा रथोत्तमम्।।1.24।।",
-        "transliteration": "sañjaya uvācha\nevam ukto hṛiṣhīkeśho guḍākeśhena bhārata\nsenayor ubhayor madhye sthāpayitvā rathottamam",
+        "sanskrit": "संजय उवाच।\nएवमुक्तो हृषीकेशो गुडाकेशेन भारत।\nसेनयोरुभयोर्मध्ये स्थापयित्वा रथोत्तमम् ॥१.२४॥",
+        "transliteration": "saṃjaya uvāca\nevamukto hṛṣīkeśo guḍākeśena bhārata\nsenayorubhayormadhye sthāpayitvā rathottamam",
         "translation": "Sanjaya said: O Bharata, thus addressed by Arjuna (Gudakesha), Lord Krishna (Hrishikesha) placed the magnificent chariot between the two armies.",
         "wordMeaning": {
             "sañjaya uvācha": "Sanjaya said",
@@ -2994,8 +2994,8 @@
     {
         "chapter": 1,
         "verse": 25,
-        "sanskrit": "भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम्।\n\nउवाच पार्थ पश्यैतान्समवेतान्कुरूनिति।।1.25।।",
-        "transliteration": "bhīṣhma-droṇa-pramukhataḥ sarveṣhāṁ cha mahī-kṣhitām\nuvācha pārtha paśhyaitān samavetān kurūn iti",
+        "sanskrit": "भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम्।\nउवाच पार्थ पश्यैतान्समवेतान्कुरूनिति ॥१.२५॥",
+        "transliteration": "bhīṣmadroṇapramukhataḥ sarveṣāṃ ca mahīkṣitām\nuvāca pārtha paśyaitānsamavetānkurūniti",
         "translation": "Positioning the chariot before Bhishma, Drona, and the assembled kings, Krishna said, 'O Partha, behold these Kurus gathered here.'",
         "wordMeaning": {
             "bhīṣhma-droṇa-pramukhataḥ": "Before Bhishma, Drona, and the foremost warriors",
@@ -3124,8 +3124,8 @@
     {
         "chapter": 1,
         "verse": 26,
-        "sanskrit": "तत्रापश्यत्स्थितान्पार्थः पितृ़नथ पितामहान्।\n\nआचार्यान्मातुलान्भ्रातृ़न्पुत्रान्पौत्रान्सखींस्तथा।।1.26।।",
-        "transliteration": "tatrāpaśhyat sthitān pārthaḥ pitṝīn atha pitāmahān\nāchāryān mātulān bhrātṝīn putrān pautrān sakhīṁs tathā",
+        "sanskrit": "तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्।\nआचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा ॥१.२६॥",
+        "transliteration": "tatrāpaśyatsthitānpārthaḥ pitṝnatha pitāmahān\nācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā",
         "translation": "There Arjuna saw fathers, grandfathers, teachers, maternal uncles, brothers, sons, grandsons, and friends standing in both armies.",
         "wordMeaning": {
             "tatra": "There",
@@ -3254,8 +3254,8 @@
     {
         "chapter": 1,
         "verse": 27,
-        "sanskrit": "श्वशुरान्सुहृदश्चैव सेनयोरुभयोरपि।\n\nतान्समीक्ष्य स कौन्तेयः सर्वान्बन्धूनवस्थितान्।।1.27।।",
-        "transliteration": "tān samīkṣhya sa kaunteyaḥ sarvān bandhūn avasthitān\nkṛipayā parayāviṣhṭo viṣhīdann idam abravīt",
+        "sanskrit": "श्वशुरान्सुहृदश्चैव सेनयोरुभयोरपि।\nतान्समीक्ष्य स कौन्तेयः सर्वान्बन्धूनवस्थितान् ॥१.२७॥",
+        "transliteration": "śvaśurānsuhṛdaścaiva senayorubhayorapi\ntānsamīkṣya sa kaunteyaḥ sarvānbandhūnavasthitān",
         "translation": "Seeing fathers-in-law, well-wishers, and relatives standing in both armies, Arjuna was overwhelmed with deep compassion and spoke with sorrow.",
         "wordMeaning": {
             "śhvaśhurān": "Fathers-in-law",
@@ -3388,8 +3388,8 @@
     {
         "chapter": 1,
         "verse": 28,
-        "sanskrit": "अर्जुन उवाच\n\nकृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत्।\n\nदृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम्।।1.28।।",
-        "transliteration": "arjuna uvācha\ndṛiṣhṭvemaṁ sva-janaṁ kṛiṣhṇa yuyutsuṁ samupasthitam",
+        "sanskrit": "अर्जुन उवाच।\nकृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत्।\nदृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥१.२८॥",
+        "transliteration": "arjuna uvāca\nkṛpayā parayā''viṣṭo viṣīdannidamabravīt\ndṛṣṭvemaṃ svajanaṃ kṛṣṇa yuyutsuṃ samupasthitam",
         "translation": "Arjuna said, 'O Krishna, seeing my own relatives gathered here, eager for battle, I am overwhelmed with sorrow.'",
         "wordMeaning": {
             "arjuna uvācha": "Arjuna said",
@@ -3502,8 +3502,8 @@
     {
         "chapter": 1,
         "verse": 29,
-        "sanskrit": "सीदन्ति मम गात्राणि मुखं च परिशुष्यति।\n\nवेपथुश्च शरीरे मे रोमहर्षश्च जायते।।1.29।।",
-        "transliteration": "sīdanti mama gātrāṇi mukhaṁ cha pariśhuṣhyati\nvepathuśh cha śharīre me roma-harṣhaśh cha jāyate",
+        "sanskrit": "सीदन्ति मम गात्राणि मुखं च परिशुष्यति।\nवेपथुश्च शरीरे मे रोमहर्षश्च जायते ॥१.२९॥",
+        "transliteration": "sīdanti mama gātrāṇi mukhaṃ ca pariśuṣyati\nvepathuśca śarīre me romaharṣaśca jāyate",
         "translation": "My limbs grow weak, my mouth becomes dry, my body trembles, and my hair stands on end.",
         "wordMeaning": {
             "sīdanti": "Become weak",
@@ -3628,8 +3628,8 @@
     {
         "chapter": 1,
         "verse": 30,
-        "sanskrit": "गाण्डीवं स्रंसते हस्तात्त्वक्चैव परिदह्यते।\n\nन च शक्नोम्यवस्थातुं भ्रमतीव च मे मनः।।1.30।।",
-        "transliteration": "gāṇḍīvaṁ sraṁsate hastāt tvak chaiva paridahyate\nna cha śhaknomy avasthātuṁ bhramatīva cha me manaḥ",
+        "sanskrit": "गाण्डीवं स्रंसते हस्तात्त्वक्चैव परिदह्यते।\nन च शक्नोम्यवस्थातुं भ्रमतीव च मे मनः ॥१.३०॥",
+        "transliteration": "gāṇḍīvaṃ sraṃsate hastāttvakcaiva paridahyate\nna ca śaknomyavasthātuṃ bhramatīva ca me manaḥ",
         "translation": "My bow Gandiva slips from my hand, my skin burns, I cannot remain steady, and my mind feels confused and overwhelmed.",
         "wordMeaning": {
             "gāṇḍīvam": "Arjuna's bow, Gandiva",
@@ -3758,8 +3758,8 @@
     {
         "chapter": 1,
         "verse": 31,
-        "sanskrit": "निमित्तानि च पश्यामि विपरीतानि केशव।\n\nन च श्रेयोऽनुपश्यामि हत्वा स्वजनमाहवे।।1.31।।",
-        "transliteration": "nimittāni cha paśhyāmi viparītāni keśhava\nna cha śhreyo ’nupaśhyāmi hatvā sva-janam āhave",
+        "sanskrit": "निमित्तानि च पश्यामि विपरीतानि केशव।\nन च श्रेयोऽनुपश्यामि हत्वा स्वजनमाहवे ॥१.३१॥",
+        "transliteration": "nimittāni ca paśyāmi viparītāni keśava\nna ca śreyo'nupaśyāmi hatvā svajanamāhave",
         "translation": "O Keshava, I see only unfavorable signs, and I can foresee no good arising from killing my own people in battle.",
         "wordMeaning": {
             "nimittāni": "Signs; omens",
@@ -3888,8 +3888,8 @@
     {
     "chapter": 1,
     "verse": 32,
-    "sanskrit": "न काङ्क्षे विजयं कृष्ण न च राज्यं सुखानि च।\n\nकिं नो राज्येन गोविन्द किं भोगैर्जीवितेन वा।।1.32।।",
-    "transliteration": "na kāṅkṣhe vijayaṁ kṛiṣhṇa na cha rājyaṁ sukhāni cha\nkiṁ no rājyena govinda kiṁ bhogair jīvitena vā",
+    "sanskrit": "न काङ्क्षे विजयं कृष्ण न च राज्यं सुखानि च।\nकिं नो राज्येन गोविन्द किं भोगैर्जीवितेन वा ॥१.३२॥",
+    "transliteration": "na kāṅkṣe vijayaṃ kṛṣṇa na ca rājyaṃ sukhāni ca\nkiṃ no rājyena govinda kiṃ bhogairjīvitena vā",
     "translation": "O Krishna, I desire neither victory, kingdom, nor pleasure. O Govinda, what value would a kingdom, enjoyment, or even life itself have for us?",
     "wordMeaning": {
       "na kāṅkṣhe": "I do not desire",
@@ -4022,8 +4022,8 @@
   {
     "chapter": 1,
     "verse": 33,
-    "sanskrit": "येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च।\n\nत इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च।।1.33।।",
-    "transliteration": "yeṣhām arthe kāṅkṣhitaṁ no rājyaṁ bhogāḥ sukhāni cha\nta ime ’vasthitā yuddhe prāṇāṁs tyaktvā dhanāni cha",
+    "sanskrit": "येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च।\nत इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च ॥१.३३॥",
+    "transliteration": "yeṣāmarthe kāṅkṣitaṃ no rājyaṃ bhogāḥ sukhāni ca\nta ime'vasthitā yuddhe prāṇāṃstyaktvā dhanāni ca",
     "translation": "Those for whose sake we desire kingdom, enjoyment, and happiness now stand here in battle, ready to give up their lives and possessions.",
     "wordMeaning": {
       "yeṣhām arthe": "For whose sake",
@@ -4164,8 +4164,8 @@
   {
     "chapter": 1,
     "verse": 34,
-    "sanskrit": "आचार्याः पितरः पुत्रास्तथैव च पितामहाः।\n\nमातुलाः श्चशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा।।1.34।।",
-    "transliteration": "āchāryāḥ pitaraḥ putrās tathaiva cha pitāmahāḥ\nmātulāḥ śhvaśhurāḥ pautrāḥ śhyālāḥ sambandhinas tathā",
+    "sanskrit": "आचार्याः पितरः पुत्रास्तथैव च पितामहाः।\nमातुलाः श्वशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा ॥१.३४॥",
+    "transliteration": "ācāryāḥ pitaraḥ putrāstathaiva ca pitāmahāḥ\nmātulāḥ śvaśurāḥ pautrāḥ śyālāḥ sambandhinastathā",
     "translation": "Teachers, fathers, sons, grandfathers, maternal uncles, fathers-in-law, grandsons, brothers-in-law, and other relatives are present here.",
     "wordMeaning": {
       "āchāryāḥ": "Teachers",
@@ -4294,8 +4294,8 @@
   {
     "chapter": 1,
     "verse": 35,
-    "sanskrit": "एतान्न हन्तुमिच्छामि घ्नतोऽपि मधुसूदन।\n\nअपि त्रैलोक्यराज्यस्य हेतोः किं नु महीकृते।।1.35।।",
-    "transliteration": "etān na hantum ichchhāmi ghnato ’pi madhusūdana\napi trailokya-rājyasya hetoḥ kiṁ nu mahī-kṛite",
+    "sanskrit": "एतान्न हन्तुमिच्छामि घ्नतोऽपि मधुसूदन।\nअपि त्रैलोक्यराज्यस्य हेतोः किं नु महीकृते ॥१.३५॥",
+    "transliteration": "etānna hantumicchāmi ghnato'pi madhusūdana\napi trailokyarājyasya hetoḥ kiṃ nu mahīkṛte",
     "translation": "O Madhusudana, even if they were to attack me, I would not wish to kill them—not even for sovereignty over the three worlds, much less for an earthly kingdom.",
     "wordMeaning": {
       "etān": "These people",
@@ -4424,8 +4424,8 @@
   {
     "chapter": 1,
     "verse": 36,
-    "sanskrit": "निहत्य धार्तराष्ट्रान्नः का प्रीतिः स्याज्जनार्दन।\n\nपापमेवाश्रयेदस्मान्हत्वैतानाततायिनः।।1.36।।",
-    "transliteration": "nihatya dhārtarāṣhṭrān naḥ kā prītiḥ syāj janārdana\npāpam evāśhrayed asmān hatvaitān ātatāyinaḥ",
+    "sanskrit": "निहत्य धार्तराष्ट्रान्नः का प्रीतिः स्याज्जनार्दन।\nपापमेवाश्रयेदस्मान्हत्वैतानाततायिनः ॥१.३६॥",
+    "transliteration": "nihatya dhārtarāṣṭrānnaḥ kā prītiḥ syājjanārdana\npāpamevāśrayedasmānhatvaitānātatāyinaḥ",
     "translation": "O Janardana, what happiness could come from killing the sons of Dhritarashtra? Even though they are aggressors, wrongdoing would surely burden us if we killed them.",
     "wordMeaning": {
       "nihatya": "Having killed",
@@ -4562,8 +4562,8 @@
   {
     "chapter": 1,
     "verse": 37,
-    "sanskrit": "तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान्।\n\nस्वजनं हि कथं हत्वा सुखिनः स्याम माधव।।1.37।।",
-    "transliteration": "tasmān nārhā vayaṁ hantuṁ dhārtarāṣhṭrān sa-bāndhavān\nsva-janaṁ hi kathaṁ hatvā sukhinaḥ syāma mādhava",
+    "sanskrit": "तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान्।\nस्वजनं हि कथं हत्वा सुखिनः स्याम माधव ॥१.३७॥",
+    "transliteration": "tasmānnārhā vayaṃ hantuṃ dhārtarāṣṭrānsvabāndhavān\nsvajanaṃ hi kathaṃ hatvā sukhinaḥ syāma mādhava",
     "translation": "Therefore, we should not kill the sons of Dhritarashtra and our own relatives. O Madhava, how could we ever be happy after killing our own family?",
     "wordMeaning": {
       "tasmāt": "Therefore",
@@ -4700,8 +4700,8 @@
   {
     "chapter": 1,
     "verse": 38,
-    "sanskrit": "यद्यप्येते न पश्यन्ति लोभोपहतचेतसः।\n\nकुलक्षयकृतं दोषं मित्रद्रोहे च पातकम्।।1.38।।",
-    "transliteration": "yady apy ete na paśhyanti lobhopahata-chetasaḥ\nkula-kṣhaya-kṛitaṁ doṣhaṁ mitra-drohe cha pātakam",
+    "sanskrit": "यद्यप्येते न पश्यन्ति लोभोपहतचेतसः।\nकुलक्षयकृतं दोषं मित्रद्रोहे च पातकम् ॥१.३८॥",
+    "transliteration": "yadyapyete na paśyanti lobhopahatacetasaḥ\nkulakṣayakṛtaṃ doṣaṃ mitradrohe ca pātakam",
     "translation": "Although their minds are overcome by greed and they do not recognize the wrong in destroying a family or betraying friends,",
     "wordMeaning": {
       "yadi api": "Even though",
@@ -4830,8 +4830,8 @@
   {
     "chapter": 1,
     "verse": 39,
-    "sanskrit": "कथं न ज्ञेयमस्माभिः पापादस्मान्निवर्तितुम्।\n\nकुलक्षयकृतं दोषं प्रपश्यद्भिर्जनार्दन।।1.39।।",
-    "transliteration": "kathaṁ na jñeyam asmābhiḥ pāpād asmān nivartitum\nkula-kṣhaya-kṛitaṁ doṣhaṁ prapaśhyadbhir janārdana",
+    "sanskrit": "कथं न ज्ञेयमस्माभिः पापादस्मान्निवर्तितुम्।\nकुलक्षयकृतं दोषं प्रपश्यद्भिर्जनार्दन ॥१.३९॥",
+    "transliteration": "kathaṃ na jñeyamasmābhiḥ pāpādasmānnivartitum\nkulakṣayakṛtaṃ doṣaṃ prapaśyadbhirjanārdana",
     "translation": "O Janardana, since we clearly understand the harm caused by the destruction of families, why should we not turn away from this wrongdoing?",
     "wordMeaning": {
       "katham": "Why; how",
@@ -4964,8 +4964,8 @@
   {
     "chapter": 1,
     "verse": 40,
-    "sanskrit": "कुलक्षये प्रणश्यन्ति कुलधर्माः सनातनाः।\n\nधर्मे नष्टे कुलं कृत्स्नमधर्मोऽभिभवत्युत।।1.40।।",
-    "transliteration": "kula-kṣhaye praṇaśhyanti kula-dharmāḥ sanātanāḥ\ndharme naṣhṭe kulaṁ kṛitsnam adharmo ’bhibhavaty uta",
+    "sanskrit": "कुलक्षये प्रणश्यन्ति कुलधर्माः सनातनाः।\nधर्मे नष्टे कुलं कृत्स्नमधर्मोऽभिभवत्युत ॥१.४०॥",
+    "transliteration": "kulakṣaye praṇaśyanti kuladharmāḥ sanātanāḥ\ndharme naṣṭe kulaṃ kṛtsnamadharmo'bhibhavatyuta",
     "translation": "When a family is destroyed, its enduring values and responsibilities disappear. When these principles are lost, disorder and wrongdoing overcome the whole family.",
     "wordMeaning": {
       "kula-kṣhaye": "When a family or lineage is destroyed",
@@ -5094,8 +5094,8 @@
   {
     "chapter": 1,
     "verse": 41,
-    "sanskrit": "अधर्माभिभवात्कृष्ण प्रदुष्यन्ति कुलस्त्रियः।\n\nस्त्रीषु दुष्टासु वार्ष्णेय जायते वर्णसङ्करः।।1.41।।",
-    "transliteration": "adharmābhibhavāt kṛiṣhṇa praduṣhyanti kula-striyaḥ\nstrīṣhu duṣhṭāsu vārṣhṇeya jāyate varṇa-saṅkaraḥ",
+    "sanskrit": "अधर्माभिभवात्कृष्ण प्रदुष्यन्ति कुलस्त्रियः।\nस्त्रीषु दुष्टासु वार्ष्णेय जायते वर्णसङ्करः ॥१.४१॥",
+    "transliteration": "adharmābhibhavātkṛṣṇa praduṣyanti kulastriyaḥ\nstrīṣu duṣṭāsu vārṣṇeya jāyate varṇasaṅkaraḥ",
     "translation": "O Krishna, when disorder prevails, the women of families become vulnerable, and social confusion arises within future generations.",
     "wordMeaning": {
       "adharma-abhibhavāt": "Because of the dominance of disorder",
@@ -5220,8 +5220,8 @@
   {
     "chapter": 1,
     "verse": 42,
-    "sanskrit": "सङ्करो नरकायैव कुलघ्नानां कुलस्य च।\n\nपतन्ति पितरो ह्येषां लुप्तपिण्डोदकक्रियाः।।1.42।।",
-    "transliteration": "saṅkaro narakāyaiva kula-ghnānāṁ kulasya cha\npatanti pitaro hy eṣhāṁ lupta-piṇḍodaka-kriyāḥ",
+    "sanskrit": "सङ्करो नरकायैव कुलघ्नानां कुलस्य च।\nपतन्ति पितरो ह्येषां लुप्तपिण्डोदकक्रियाः ॥१.४२॥",
+    "transliteration": "saṅkaro narakāyaiva kulaghnānāṃ kulasya ca\npatanti pitaro hyeṣāṃ luptapiṇḍodakakriyāḥ",
     "translation": "Such social disorder brings suffering to those who destroy the family and to the family itself. The ancestors are also believed to fall when offerings of food and water are no longer performed.",
     "wordMeaning": {
       "saṅkaraḥ": "Social and familial disorder",
@@ -5354,8 +5354,8 @@
   {
     "chapter": 1,
     "verse": 43,
-    "sanskrit": "दोषैरेतैः कुलघ्नानां वर्णसङ्करकारकैः।\n\nउत्साद्यन्ते जातिधर्माः कुलधर्माश्च शाश्वताः।।1.43।।",
-    "transliteration": "doṣhair etaiḥ kula-ghnānāṁ varṇa-saṅkara-kārakaiḥ\nutsādyante jāti-dharmāḥ kula-dharmāśh cha śhāśhvatāḥ",
+    "sanskrit": "दोषैरेतैः कुलघ्नानां वर्णसङ्करकारकैः।\nउत्साद्यन्ते जातिधर्माः कुलधर्माश्च शाश्वताः ॥१.४३॥",
+    "transliteration": "doṣairetaiḥ kulaghnānāṃ varṇasaṅkarakārakaiḥ\nutsādyante jātidharmāḥ kuladharmāśca śāśvatāḥ",
     "translation": "Through these faults caused by the destruction of families and social disorder, the long-established responsibilities of communities and families are lost.",
     "wordMeaning": {
       "doṣhaiḥ": "By faults; harmful consequences",
@@ -5476,8 +5476,8 @@
   {
     "chapter": 1,
     "verse": 44,
-    "sanskrit": "उत्सन्नकुलधर्माणां मनुष्याणां जनार्दन।\n\nनरकेऽनियतं वासो भवतीत्यनुशुश्रुम।।1.44।।",
-    "transliteration": "utsanna-kula-dharmāṇāṁ manuṣhyāṇāṁ janārdana\nnarake ‘niyataṁ vāso bhavatītyanuśhuśhruma",
+    "sanskrit": "उत्सन्नकुलधर्माणां मनुष्याणां जनार्दन।\nनरकेऽनियतं वासो भवतीत्यनुशुश्रुम ॥१.४४॥",
+    "transliteration": "utsannakuladharmāṇāṃ manuṣyāṇāṃ janārdana\nnarake'niyataṃ vāso bhavatītyanuśuśruma",
     "translation": "O Janardana, we have heard that those whose family values and duties are destroyed remain in prolonged suffering.",
     "wordMeaning": {
       "utsanna": "Destroyed; lost",
@@ -5606,8 +5606,8 @@
   {
     "chapter": 1,
     "verse": 45,
-    "sanskrit": "अहो बत महत्पापं कर्तुं व्यवसिता वयम्।\n\nयद्राज्यसुखलोभेन हन्तुं स्वजनमुद्यताः।।1.45।।",
-    "transliteration": "aho bata mahat pāpaṁ kartuṁ vyavasitā vayam\nyad rājya-sukha-lobhena hantuṁ sva-janam udyatāḥ",
+    "sanskrit": "अहो बत महत्पापं कर्तुं व्यवसिता वयम्।\nयद्राज्यसुखलोभेन हन्तुं स्वजनमुद्यताः ॥१.४५॥",
+    "transliteration": "aho bata mahatpāpaṃ kartuṃ vyavasitā vayam\nyadrājyasukhalobhena hantuṃ svajanamudyatāḥ",
     "translation": "Alas, how terrible it is that we are preparing to commit a great wrong by killing our own people out of greed for royal pleasure.",
     "wordMeaning": {
       "aho bata": "Alas; how tragic",
@@ -5744,8 +5744,8 @@
   {
     "chapter": 1,
     "verse": 46,
-    "sanskrit": "यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः।\n\nधार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत्।।1.46।।",
-    "transliteration": "yadi mām apratīkāram aśhastraṁ śhastra-pāṇayaḥ\ndhārtarāṣhṭrā raṇe hanyus tan me kṣhemataraṁ bhavet",
+    "sanskrit": "यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः।\nधार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत् ॥१.४६॥",
+    "transliteration": "yadi māmapratīkāramaśastraṃ śastrapāṇayaḥ\ndhārtarāṣṭrā raṇe hanyustanme kṣemataraṃ bhavet",
     "translation": "It would be better for me if the armed sons of Dhritarashtra were to kill me in battle while I remained unarmed and offered no resistance.",
     "wordMeaning": {
       "yadi": "If",
@@ -5882,8 +5882,8 @@
   {
     "chapter": 1,
     "verse": 47,
-    "sanskrit": "सञ्जय उवाच\n\nएवमुक्त्वाऽर्जुनः संख्ये रथोपस्थ उपाविशत्।\n\nविसृज्य सशरं चापं शोकसंविग्नमानसः।।1.47।।",
-    "transliteration": "sañjaya uvācha\nevam uktvārjunaḥ saṅkhye rathopastha upāviśhat\nvisṛijya sa-śharaṁ chāpaṁ śhoka-saṁvigna-mānasaḥ",
+    "sanskrit": "सञ्जय उवाच।\nएवमुक्त्वाऽर्जुनः संख्ये रथोपस्थ उपाविशत्।\nविसृज्य सशरं चापं शोकसंविग्नमानसः ॥१.४७॥",
+    "transliteration": "sañjaya uvāca\nevamuktvā'rjunaḥ saṃkhye rathopastha upāviśat\nvisṛjya saśaraṃ cāpaṃ śokasaṃvignamānasaḥ",
     "translation": "Sanjaya said: Having spoken these words on the battlefield, Arjuna cast aside his bow and arrows and sat down in the chariot, his mind overwhelmed by sorrow.",
     "wordMeaning": {
       "sañjaya uvācha": "Sanjaya said",
