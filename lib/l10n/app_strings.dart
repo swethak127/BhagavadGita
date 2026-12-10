@@ -699,6 +699,41 @@ class AppStrings {
   String get translation =>
       _localized('Translation', 'అనువాదం', 'अनुवाद', 'अनुवादः');
 
+  String get detailedMeaning => _localized(
+    'Detailed Meaning',
+    'వివరణాత్మక అర్థం',
+    'विस्तृत अर्थ',
+    'विस्तृतार्थः',
+  );
+
+  String get detailedMeaningPending => _localized(
+    'Detailed Meaning (existing commentary)',
+    'వివరణాత్మక అర్థం (ప్రస్తుత వ్యాఖ్యానం)',
+    'विस्तृत अर्थ (वर्तमान टिप्पणी)',
+    'विस्तृतार्थः (वर्तमानव्याख्या)',
+  );
+
+  String get practicalWisdom => _localized(
+    'Practical Wisdom',
+    'ఆచరణాత్మక జ్ఞానం',
+    'व्यावहारिक ज्ञान',
+    'व्यावहारिकज्ञानम्',
+  );
+
+  String get listenToShloka => _localized(
+    'Listen to Shloka',
+    'శ్లోకం వినండి',
+    'श्लोक सुनें',
+    'श्लोकं शृणुत',
+  );
+
+  String get audioComingSoon => _localized(
+    'Audio coming soon',
+    'శ్రవణ సదుపాయం త్వరలో',
+    'ऑडियो जल्द उपलब्ध होगा',
+    'श्रवणसुविधा शीघ्रम् उपलब्धा भविष्यति',
+  );
+
   String get commentary =>
       _localized('Commentary', 'వ్యాఖ్యానం', 'टीका', 'टीका');
 
