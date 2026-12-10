@@ -18,7 +18,11 @@ class AIExplanationScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final sections = <(String, String, IconData)>[
-      (strings.explanation, content.explanation ?? '', Icons.menu_book_outlined),
+      (
+        strings.explanation,
+        content.explanation ?? '',
+        Icons.menu_book_outlined,
+      ),
       (strings.commentary, content.commentary, Icons.auto_awesome),
       (strings.simpleMeaning, content.simpleMeaning, Icons.lightbulb_outline),
       (strings.lifeLesson, content.lifeLesson, Icons.spa_outlined),
@@ -50,17 +54,23 @@ class AIExplanationScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: [
-                      Text(strings.gitaWisdom,
-                          style: theme.textTheme.titleLarge),
+                      Text(
+                        strings.gitaWisdom,
+                        style: theme.textTheme.titleLarge,
+                      ),
                       const SizedBox(height: 8),
                       Text(strings.verseReference(verse.chapter, verse.verse)),
                       const SizedBox(height: 12),
-                      SelectableText(verse.sanskrit,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: theme.gitaBody, fontSize: 20)),
+                      SelectableText(
+                        verse.sanskrit,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: theme.gitaBody, fontSize: 20),
+                      ),
                       const SizedBox(height: 12),
-                      SelectableText(content.translation,
-                          style: TextStyle(color: theme.gitaBody, fontSize: 17)),
+                      SelectableText(
+                        content.translation,
+                        style: TextStyle(color: theme.gitaBody, fontSize: 17),
+                      ),
                     ],
                   ),
                 ),
