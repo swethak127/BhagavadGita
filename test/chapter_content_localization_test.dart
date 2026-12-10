@@ -7,7 +7,7 @@ void main() {
 
   const languages = ['te', 'hi', 'sa'];
 
-  for (final (chapter, count) in [(1, 47), (3, 43), (4, 42)]) {
+  for (final (chapter, count) in [(1, 47), (3, 43), (4, 42), (5, 29)]) {
     test('localizes every reading field in Chapter $chapter', () async {
       final verses = await GitaRepository().getVersesByChapter(chapter);
       expect(

@@ -3,7 +3,9 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../l10n/app_strings.dart';
 
+import '../../models/chapter.dart';
 import '../../models/verse.dart';
+import '../../repositories/gita_repository.dart';
 import '../../services/bookmark_service.dart';
 import '../../theme/app_theme.dart';
 import '../ai/ai_explanation_screen.dart';
@@ -26,6 +28,11 @@ class VerseDetailScreen extends StatefulWidget {
 
 class _VerseDetailScreenState extends State<VerseDetailScreen> {
   late final PageController _pageController;
+  late final Future<Map<int, Chapter>> _chapters = GitaRepository()
+      .getChapters()
+      .then(
+        (chapters) => {for (final chapter in chapters) chapter.number: chapter},
+      );
 
   late int currentIndex;
   late Verse currentVerse;
@@ -151,22 +158,40 @@ ${content.translation}
         foregroundColor: colors.accent,
         elevation: 0,
 
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              strings.chapter(currentVerse.chapter),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: colors.accent,
-              ),
-            ),
-            Text(
-              strings.verse(currentVerse.verse),
-              style: TextStyle(fontSize: 12, color: colors.subtitle),
-            ),
-          ],
+        toolbarHeight: 72,
+        title: FutureBuilder<Map<int, Chapter>>(
+          future: _chapters,
+          builder: (context, snapshot) {
+            final chapter = snapshot.data?[currentVerse.chapter];
+            final chapterName = chapter?.nameFor(strings.language);
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  chapterName ?? strings.chapter(currentVerse.chapter),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: colors.accent,
+                  ),
+                ),
+                Text(
+                  chapterName == null
+                      ? strings.verse(currentVerse.verse)
+                      : strings.verseReference(
+                          currentVerse.chapter,
+                          currentVerse.verse,
+                        ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12, color: colors.subtitle),
+                ),
+              ],
+            );
+          },
         ),
 
         centerTitle: true,
