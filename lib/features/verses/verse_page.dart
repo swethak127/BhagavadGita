@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
-
 import '../../models/verse.dart';
 import '../../widgets/verse_section_card.dart';
 import '../../widgets/verse_header.dart';
@@ -18,94 +17,95 @@ class VersePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
     final content = verse.localized(strings.language);
+    final explanation = content.explanation?.trim() ?? '';
+    final hasWisdom =
+        content.lifeLesson.trim().isNotEmpty ||
+        content.modernExample.trim().isNotEmpty ||
+        content.story.trim().isNotEmpty;
+    final colors = Theme.of(context).colorScheme;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           VerseHeader(chapter: content.chapter, verse: content.verse),
-
           const SizedBox(height: 24),
-
           VerseSectionCard(
             title: '🕉 ${strings.sanskrit}',
             content: content.sanskrit,
             centerText: true,
           ),
-
           VerseSectionCard(
             title: '🔤 ${strings.transliteration}',
             content: content.transliteration,
           ),
-
+          FilledButton.icon(
+            onPressed: null,
+            icon: const Icon(Icons.headphones),
+            label: Text(strings.listenToShloka),
+          ),
+          Text(
+            strings.audioComingSoon,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 16),
           VerseSectionCard(
             title: '📘 ${strings.translation}',
             content: content.translation,
           ),
-
           VerseSectionCard(
-            title: '💡 ${strings.commentary}',
-            content: content.commentary.isEmpty
-                ? strings.commentaryPending
-                : content.commentary,
+            title: strings.simpleMeaning,
+            content: content.simpleMeaning,
           ),
-
           if (content.wordMeaning != null && content.wordMeaning!.isNotEmpty)
             WordMeaningCard(wordMeaning: content.wordMeaning!),
-
           VerseExpandableCard(
-            title: '📝 ${strings.simpleMeaning}',
-            content: content.simpleMeaning,
-            icon: Icons.lightbulb_outline,
+            title: explanation.isNotEmpty
+                ? strings.detailedMeaning
+                : strings.detailedMeaningPending,
+            content: explanation.isNotEmpty
+                ? explanation
+                : content.commentary.trim().isNotEmpty
+                ? content.commentary
+                : strings.commentaryPending,
+            icon: Icons.menu_book_outlined,
           ),
-
-          VerseExpandableCard(
-            title: '🌱 ${strings.lifeLesson}',
-            content: content.lifeLesson,
-            icon: Icons.spa_outlined,
-          ),
-
-          VerseExpandableCard(
-            title: '🌍 ${strings.modernExample}',
-            content: content.modernExample,
-            icon: Icons.public,
-          ),
-
-          VerseExpandableCard(
-            title: '💭 ${strings.reflection}',
-            content: content.reflection,
-            icon: Icons.psychology_outlined,
-          ),
-
-          VerseExpandableCard(
-            title: '🧘 ${strings.meditation}',
-            content: content.meditation,
-            icon: Icons.self_improvement,
-          ),
-
-          if (content.keywords.isNotEmpty)
-            VerseExpandableCard(
-              title: '🔑 ${strings.keywords}',
-              content: content.keywords.join(' • '),
-              icon: Icons.key,
+          if (hasWisdom)
+            Card(
+              color: colors.surface.withValues(alpha: 0.94),
+              margin: const EdgeInsets.only(bottom: 16),
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(color: colors.primary.withValues(alpha: 0.42)),
+              ),
+              child: ExpansionTile(
+                initiallyExpanded: false,
+                leading: Icon(Icons.lightbulb_outline, color: colors.primary),
+                title: Text(strings.practicalWisdom),
+                childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                children: [
+                  if (content.lifeLesson.trim().isNotEmpty)
+                    VerseSectionCard(
+                      title: strings.lifeLesson,
+                      content: content.lifeLesson,
+                    ),
+                  if (content.modernExample.trim().isNotEmpty)
+                    VerseSectionCard(
+                      title: strings.modernExample,
+                      content: content.modernExample,
+                    ),
+                  if (content.story.trim().isNotEmpty)
+                    VerseStoryCard(
+                      title: content.storyTitle,
+                      story: content.story,
+                      lesson: content.storyLesson,
+                    ),
+                ],
+              ),
             ),
-
-          if (content.explanation != null &&
-              content.explanation!.trim().isNotEmpty)
-            VerseExpandableCard(
-              title: '📖 ${strings.explanation}',
-              content: content.explanation!,
-              icon: Icons.menu_book_outlined,
-            ),
-
-          if (content.story.trim().isNotEmpty) ...[
-            const SizedBox(height: 4),
-            VerseStoryCard(
-              title: content.storyTitle,
-              story: content.story,
-              lesson: content.storyLesson,
-            ),
-          ],
         ],
       ),
     );
