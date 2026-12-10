@@ -1,0 +1,100 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gita_app/repositories/gita_repository.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final (chapter, count) in [(7, 30), (8, 28)]) {
+    test(
+      'Chapter $chapter localizes all $count verses and their reading sections',
+      () async {
+        final verses = await GitaRepository().getVersesByChapter(chapter);
+        expect(
+          verses.map((verse) => verse.verse),
+          List.generate(count, (i) => i + 1),
+        );
+
+        for (final verse in verses) {
+          final source = verse.toJson();
+          for (final language in ['te', 'hi', 'sa']) {
+            final localized = verse.localized(language).toJson();
+            final script = RegExp(
+              language == 'te' ? r'[\u0C00-\u0C7F]' : r'[\u0900-\u097F]',
+            );
+            final reference = '$chapter:${verse.verse} ($language)';
+
+            for (final field in [
+              'chapter',
+              'verse',
+              'sanskrit',
+              'transliteration',
+            ]) {
+              expect(
+                localized[field],
+                source[field],
+                reason: '$reference $field',
+              );
+            }
+
+            for (final field in [
+              'translation',
+              'commentary',
+              'simpleMeaning',
+              'lifeLesson',
+              'modernExample',
+              'reflection',
+              'meditation',
+              'storyTitle',
+              'story',
+              'storyLesson',
+            ]) {
+              expect(
+                localized[field],
+                matches(script),
+                reason: '$reference $field',
+              );
+              expect(
+                localized[field],
+                isNot(source[field]),
+                reason: '$reference $field',
+              );
+            }
+
+            final originalKeywords = source['keywords'] as List<String>;
+            final keywords = localized['keywords'] as List<String>;
+            expect(
+              keywords,
+              hasLength(originalKeywords.length),
+              reason: reference,
+            );
+            for (var i = 0; i < keywords.length; i++) {
+              expect(keywords[i], matches(script), reason: reference);
+              expect(
+                keywords[i],
+                isNot(originalKeywords[i]),
+                reason: reference,
+              );
+            }
+
+            final originalGlosses =
+                source['wordMeaning'] as Map<String, dynamic>;
+            final glosses = localized['wordMeaning'] as Map<String, dynamic>;
+            expect(glosses.keys, unorderedEquals(originalGlosses.keys));
+            for (final entry in originalGlosses.entries) {
+              expect(
+                glosses[entry.key],
+                matches(script),
+                reason: '$reference ${entry.key}',
+              );
+              expect(
+                glosses[entry.key],
+                isNot(entry.value),
+                reason: '$reference ${entry.key}',
+              );
+            }
+          }
+        }
+      },
+    );
+  }
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 
+import '../../models/chapter.dart';
 import '../../models/chapter_introduction.dart';
 import '../../models/verse.dart';
 import '../../repositories/gita_repository.dart';
@@ -9,9 +10,11 @@ import '../../theme/app_theme.dart';
 import 'verse_detail_screen.dart';
 
 class VerseListScreen extends StatelessWidget {
-  final int chapterNumber;
+  final Chapter chapter;
 
-  VerseListScreen({super.key, required this.chapterNumber});
+  VerseListScreen({super.key, required this.chapter});
+
+  int get chapterNumber => chapter.number;
 
   final GitaRepository repository = GitaRepository();
 
@@ -25,9 +28,28 @@ class VerseListScreen extends StatelessWidget {
         backgroundColor: colors.appBar,
         foregroundColor: colors.accent,
         elevation: 0,
-        title: Text(
-          strings.chapter(chapterNumber),
-          style: TextStyle(fontWeight: FontWeight.bold, color: colors.accent),
+        toolbarHeight: 72,
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              chapter.nameFor(strings.language),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: colors.accent,
+              ),
+            ),
+            Text(
+              strings.chapter(chapterNumber),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, color: colors.secondaryText),
+            ),
+          ],
         ),
         centerTitle: true,
       ),
@@ -163,8 +185,9 @@ class VerseListScreen extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text(
                     strings.availableVerses(availableVerses, expectedVerses),
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: colors.secondaryText),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: colors.secondaryText,
+                    ),
                   ),
                 ],
               ),
@@ -201,7 +224,9 @@ class VerseListScreen extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    strings.speakerQuestion(introduction.speaker),
+                    strings.speakerQuestion(
+                      introduction.speakerFor(strings.language),
+                    ),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colors.heading,
@@ -241,9 +266,10 @@ class VerseListScreen extends StatelessWidget {
             const SizedBox(height: 10),
 
             Text(
-              introduction.translation,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(height: 1.6, color: colors.text),
+              introduction.translationFor(strings.language),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(height: 1.6, color: colors.text),
             ),
           ],
         ),
@@ -362,8 +388,10 @@ class VerseListScreen extends StatelessWidget {
                       content.translation,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(height: 1.5, color: colors.text),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        height: 1.5,
+                        color: colors.text,
+                      ),
                     ),
 
                     if (content.keywords.isNotEmpty) ...[

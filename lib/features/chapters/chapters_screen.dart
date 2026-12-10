@@ -146,6 +146,7 @@ class ChaptersScreen extends StatelessWidget {
     _ChapterPalette colors,
   ) {
     final strings = AppStrings.of(context);
+    final title = chapter.nameFor(strings.language);
     return Card(
       margin: const EdgeInsets.only(bottom: 13),
       color: colors.card,
@@ -163,7 +164,7 @@ class ChaptersScreen extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => VerseListScreen(chapterNumber: chapter.number),
+              builder: (_) => VerseListScreen(chapter: chapter),
             ),
           );
         },
@@ -207,19 +208,21 @@ class ChaptersScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      chapter.name,
+                      title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: colors.text,
                       ),
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      chapter.sanskritName,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.secondaryText,
+                    if (title != chapter.sanskritName) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        chapter.sanskritName,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.secondaryText,
+                        ),
                       ),
-                    ),
+                    ],
                     const SizedBox(height: 8),
                     Row(
                       children: [
