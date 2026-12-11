@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
+import '../listen/listen_screen.dart';
 import '../../models/verse.dart';
 import '../../widgets/verse_section_card.dart';
 import '../../widgets/verse_header.dart';
@@ -41,14 +42,12 @@ class VersePage extends StatelessWidget {
             content: content.transliteration,
           ),
           FilledButton.icon(
-            onPressed: null,
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(builder: (_) => ListenScreen(verse: verse)),
+            ),
             icon: const Icon(Icons.headphones),
             label: Text(strings.listenToShloka),
-          ),
-          Text(
-            strings.audioComingSoon,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
           VerseSectionCard(
